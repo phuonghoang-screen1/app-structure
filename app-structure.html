@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axle Growth — Cấu trúc giao diện</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2537;
+    --border: #2a3348;
+    --accent: #6366f1;
+    --accent2: #818cf8;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --cyan: #06b6d4;
+    --pink: #ec4899;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-diamond {
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    transform: rotate(45deg);
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .brand-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text2);
+    letter-spacing: 0.05em;
+  }
+
+  .header-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    width: 280px;
+  }
+
+  .header-search input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .header-search input::placeholder { color: var(--text3); }
+
+  .search-icon { color: var(--text3); font-size: 14px; }
+
+  .header-meta {
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge-live {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* LAYOUT */
+  .app-layout {
+    display: flex;
+    flex: 1;
+  }
+
+  /* LEFT NAV */
+  .left-nav {
+    width: 220px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    padding: 12px 16px 6px;
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.15s;
+    font-size: 13px;
+    color: var(--text2);
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    background: var(--bg3);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--accent2);
+    border-left-color: var(--accent);
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .nav-count {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1px 6px;
+    color: var(--text3);
+  }
+
+  /* MAIN CONTENT */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px;
+  }
+
+  /* SECTION HERO */
+  .section-hero {
+    margin-bottom: 32px;
+  }
+
+  .section-breadcrumb {
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-breadcrumb span { color: var(--text3); }
+
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+    max-width: 680px;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .stat-num {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stat-lbl { color: var(--text2); font-size: 12px; }
+
+  /* FEATURE GROUPS */
+  .feature-group {
+    margin-bottom: 28px;
+    display: none;
+  }
+
+  .feature-group.active { display: block; }
+
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .group-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .group-subtitle {
+    font-size: 12px;
+    color: var(--text3);
+    font-style: italic;
+    margin-left: 4px;
+    font-weight: 400;
+  }
+
+  .group-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .group-toggle {
+    color: var(--text3);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+
+  .group-toggle.open { transform: rotate(180deg); }
+
+  .group-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* FEATURE CARDS GRID */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .feature-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 10px 0 0 10px;
+  }
+
+  .feature-card:hover {
+    border-color: var(--accent);
+    background: rgba(99, 102, 241, 0.04);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .feature-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .feature-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .feature-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .feature-status {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .status-live { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.25); }
+  .status-soon { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+  .status-gated { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
+
+  .feature-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    padding-left: 28px;
+  }
+
+  /* STATUS TAGS */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+    margin-top: 8px;
+    margin-left: 28px;
+  }
+
+  /* FLOW DIAGRAM */
+  .flow-section {
+    display: none;
+  }
+
+  .flow-section.active {
+    display: block;
+  }
+
+  .flow-container {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 8px;
+  }
+
+  .flow-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .flow-node {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+
+  .flow-node:hover {
+    border-color: var(--accent);
+    color: var(--accent2);
+    cursor: pointer;
+  }
+
+  .flow-node.highlight {
+    background: rgba(99,102,241,0.12);
+    border-color: var(--accent);
+    color: var(--accent2);
+  }
+
+  .flow-arrow {
+    color: var(--text3);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .flow-label {
+    font-size: 11px;
+    color: var(--text3);
+    padding: 0 4px;
+  }
+
+  /* COLOR SCHEMES per section */
+  .color-home .section-icon { background: rgba(16,185,129,0.15); }
+  .color-home .nav-dot { background: var(--green); }
+  .color-home .feature-card::before { background: var(--green); }
+  .color-home .group-icon { background: rgba(16,185,129,0.15); }
+
+  .color-data .section-icon { background: rgba(99,102,241,0.15); }
+  .color-data .nav-dot { background: var(--accent); }
+  .color-data .feature-card::before { background: var(--accent); }
+  .color-data .group-icon { background: rgba(99,102,241,0.15); }
+
+  .color-actions .section-icon { background: rgba(245,158,11,0.15); }
+  .color-actions .nav-dot { background: var(--amber); }
+  .color-actions .feature-card::before { background: var(--amber); }
+  .color-actions .group-icon { background: rgba(245,158,11,0.15); }
+
+  .color-settings .section-icon { background: rgba(100,116,139,0.2); }
+  .color-settings .nav-dot { background: var(--text3); }
+  .color-settings .feature-card::before { background: var(--text3); }
+  .color-settings .group-icon { background: rgba(100,116,139,0.15); }
+
+  .color-canvas .section-icon { background: rgba(6,182,212,0.15); }
+  .color-canvas .nav-dot { background: var(--cyan); }
+  .color-canvas .feature-card::before { background: var(--cyan); }
+  .color-canvas .group-icon { background: rgba(6,182,212,0.15); }
+
+  .color-chat .section-icon { background: rgba(168,85,247,0.15); }
+  .color-chat .nav-dot { background: var(--purple); }
+  .color-chat .feature-card::before { background: var(--purple); }
+  .color-chat .group-icon { background: rgba(168,85,247,0.15); }
+
+  .color-sidebar .section-icon { background: rgba(236,72,153,0.15); }
+  .color-sidebar .nav-dot { background: var(--pink); }
+  .color-sidebar .feature-card::before { background: var(--pink); }
+  .color-sidebar .group-icon { background: rgba(236,72,153,0.15); }
+
+  .color-notes .section-icon { background: rgba(6,182,212,0.15); }
+  .color-notes .nav-dot { background: var(--cyan); }
+  .color-notes .feature-card::before { background: var(--cyan); }
+  .color-notes .group-icon { background: rgba(6,182,212,0.15); }
+
+  /* NOTE BLOCKS */
+  .note-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .note-block-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .note-block p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .note-block p:last-child { margin-bottom: 0; }
+
+  .note-block ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .note-block ul li {
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .note-block ul li::before {
+    content: '→';
+    color: var(--accent2);
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .code-inline {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--cyan);
+  }
+
+  .note-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  .note-table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--bg3);
+    color: var(--text2);
+    font-weight: 600;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .note-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .note-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .note-tag-live { color: var(--green); font-weight: 600; }
+  .note-tag-roadmap { color: var(--amber); font-weight: 600; }
+  .note-tag-yes { color: var(--green); }
+  .note-tag-no { color: var(--text3); }
+
+  .note-section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* HIDDEN class */
+  .hidden { display: none !important; }
+
+  /* SEARCH HIGHLIGHT */
+  mark {
+    background: rgba(99,102,241,0.3);
+    color: var(--accent2);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* OVERVIEW page */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .overview-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .overview-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .ov-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ov-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .ov-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .ov-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .ov-count {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .ov-count strong {
+    color: var(--text2);
+    font-size: 13px;
+  }
+
+  /* FLOW PAGE */
+  .flow-full {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .flow-stage {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .flow-stage-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+
+  .flow-stage-body {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  .flow-stage-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .flow-stage-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .flow-stage-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mini-node {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  .flow-connector {
+    width: 28px;
+    display: flex;
+    justify-content: center;
+    padding-top: 32px;
+  }
+
+  .flow-connector-line {
+    width: 2px;
+    flex: 1;
+    background: var(--border);
+    position: relative;
+  }
+
+  .flow-connector-line::after {
+    content: '▼';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8px;
+    color: var(--text3);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .left-nav { display: none; }
+    .header-search { display: none; }
+    main { padding: 20px 16px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-brand">
+    <div class="logo"><div class="logo-diamond"></div></div>
+    <span class="brand-name">AXLE</span>
+    <span class="brand-sub">GROWTH</span>
+    <span style="color:var(--border);margin:0 4px">|</span>
+    <span style="font-size:13px;color:var(--text2)">Cấu trúc giao diện</span>
+  </div>
+  <div class="header-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Tìm feature, chức năng..." oninput="doSearch(this.value)">
+  </div>
+  <div class="header-meta">
+    <span class="badge-live">● Live</span>
+    <span>React 19 · TypeScript · Vite</span>
+  </div>
+</header>
+
+<div class="app-layout">
+
+<!-- LEFT NAV -->
+<nav class="left-nav">
+  <div class="nav-section-label">Tổng quan</div>
+  <div class="nav-item active" onclick="showSection('overview')" id="nav-overview">
+    <span>🗺️</span> Overview
+  </div>
+  <div class="nav-item" onclick="showSection('flow')" id="nav-flow">
+    <span>🔗</span> Data Flow
+  </div>
+
+  <div class="nav-section-label" style="margin-top:8px">Khu vực giao diện</div>
+
+  <div class="nav-item color-sidebar" onclick="showSection('sidebar')" id="nav-sidebar">
+    <div class="nav-dot"></div> Sidebar
+    <span class="nav-count">11</span>
+  </div>
+  <div class="nav-item color-home" onclick="showSection('home')" id="nav-home">
+    <div class="nav-dot"></div> Home
+    <span class="nav-count">4</span>
+  </div>
+  <div class="nav-item color-data" onclick="showSection('data')" id="nav-data">
+    <div class="nav-dot"></div> Data Rules
+    <span class="nav-count">9</span>
+  </div>
+  <div class="nav-item color-actions" onclick="showSection('actions')" id="nav-actions">
+    <div class="nav-dot"></div> Actions
+    <span class="nav-count">3</span>
+  </div>
+  <div class="nav-item color-settings" onclick="showSection('settings')" id="nav-settings">
+    <div class="nav-dot"></div> Settings
+    <span class="nav-count">8</span>
+  </div>
+  <div class="nav-item color-canvas" onclick="showSection('canvas')" id="nav-canvas">
+    <div class="nav-dot"></div> Canvas / Report
+    <span class="nav-count">12</span>
+  </div>
+  <div class="nav-item color-chat" onclick="showSection('chat')" id="nav-chat">
+    <div class="nav-dot"></div> Axle Chat (AI)
+    <span class="nav-count">8</span>
+  </div>
+
+  <div class="nav-section-label" style="margin-top:8px">Hệ thống</div>
+  <div class="nav-item color-sidebar" onclick="showSection('tabs')" id="nav-tabs">
+    <div class="nav-dot" style="background:var(--cyan)"></div> Tab Bar
+    <span class="nav-count">6</span>
+  </div>
+
+  <div class="nav-section-label" style="margin-top:8px">Phân tích AI</div>
+  <div class="nav-item" onclick="showSection('ai-zones')" id="nav-ai-zones" style="color:var(--purple)">
+    <div class="nav-dot" style="background:var(--purple)"></div> Các vùng AI
+    <span class="nav-count">6</span>
+  </div>
+  <div class="nav-item" onclick="showSection('insights')" id="nav-insights" style="color:var(--amber)">
+    <div class="nav-dot" style="background:var(--amber)"></div> Insights Tab
+    <span class="nav-count">Plan 80</span>
+  </div>
+
+  <div class="nav-section-label" style="margin-top:8px">Ghi chú</div>
+  <div class="nav-item color-notes" onclick="showSection('notes')" id="nav-notes">
+    <div class="nav-dot"></div> Notes
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="mainContent">
+
+<!-- ===== OVERVIEW ===== -->
+<div id="section-overview" class="feature-group active">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Axle Growth Platform</div>
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(99,102,241,0.15)">🗺️</div>
+      Tổng quan cấu trúc app
+    </div>
+    <div class="section-desc">
+      Axle Growth là nền tảng marketing intelligence — thu thập, xử lý dữ liệu, tự động hóa và visualize insights. Click vào từng khu vực để xem chi tiết features.
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-pill"><span class="stat-num">8</span><span class="stat-lbl">Khu vực chính</span></div>
+    <div class="stat-pill"><span class="stat-num">60+</span><span class="stat-lbl">Features</span></div>
+    <div class="stat-pill"><span class="stat-num">618</span><span class="stat-lbl">Source files</span></div>
+    <div class="stat-pill"><span class="stat-num">200+</span><span class="stat-lbl">UI Components</span></div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="overview-card" onclick="showSection('sidebar')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(236,72,153,0.15)">🧭</div>
+        <div class="ov-name">Sidebar</div>
+      </div>
+      <div class="ov-desc">Thanh điều hướng chính — nav items, publish, jobs, account picker, user profile.</div>
+      <div class="ov-count"><strong>11</strong> features · Luôn hiển thị</div>
+    </div>
+    <div class="overview-card" onclick="showSection('tabs')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(6,182,212,0.15)">📑</div>
+        <div class="ov-name">Tab Bar</div>
+      </div>
+      <div class="ov-desc">Multi-tab như browser — mở nhiều canvas/view cùng lúc, drag reorder, recents.</div>
+      <div class="ov-count"><strong>6</strong> features · Phía trên Main Content</div>
+    </div>
+    <div class="overview-card" onclick="showSection('home')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(16,185,129,0.15)">🏠</div>
+        <div class="ov-name">Home</div>
+      </div>
+      <div class="ov-desc">Dashboard tổng quan: KPI cards, charts hiệu suất campaign, AI summary.</div>
+      <div class="ov-count"><strong>4</strong> features · Tab mặc định sau login</div>
+    </div>
+    <div class="overview-card" onclick="showSection('data')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(99,102,241,0.15)">🔬</div>
+        <div class="ov-name">Data Rules</div>
+      </div>
+      <div class="ov-desc">Engine định hình dữ liệu: Objects, Properties, Metrics, Segments, Custom Variables, Classifications.</div>
+      <div class="ov-count"><strong>9</strong> sub-sections · Backbone của platform</div>
+    </div>
+    <div class="overview-card" onclick="showSection('actions')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(245,158,11,0.15)">⚡</div>
+        <div class="ov-name">Actions</div>
+      </div>
+      <div class="ov-desc">Hành động khi rule khớp: Triggers, Conversions, Send Data, Scheduled Actions.</div>
+      <div class="ov-count"><strong>3</strong> sub-sections · Automation engine</div>
+    </div>
+    <div class="overview-card" onclick="showSection('settings')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(100,116,139,0.2)">⚙️</div>
+        <div class="ov-name">Settings</div>
+      </div>
+      <div class="ov-desc">Cấu hình account: General, Plans &amp; Usage, Users, Features, Connectors (+ Websites), AI, Privacy.</div>
+      <div class="ov-count"><strong>7</strong> categories · Draft → Publish cycle</div>
+    </div>
+    <div class="overview-card" onclick="showSection('canvas')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(6,182,212,0.15)">📊</div>
+        <div class="ov-name">Canvas / Report</div>
+      </div>
+      <div class="ov-desc">Builder visualization: drag-drop charts, data binding, templates, AI-generated dashboards.</div>
+      <div class="ov-count"><strong>12</strong> features · Tạo báo cáo trực quan</div>
+    </div>
+    <div class="overview-card" onclick="showSection('chat')">
+      <div class="ov-header">
+        <div class="ov-icon" style="background:rgba(168,85,247,0.15)">🤖</div>
+        <div class="ov-name">Axle Chat</div>
+      </div>
+      <div class="ov-desc">AI assistant tích hợp sâu: tạo canvas, điều hướng app, phân tích dữ liệu.</div>
+      <div class="ov-count"><strong>8</strong> features · Kết nối toàn bộ app</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOW ===== -->
+<div id="section-flow" class="feature-group">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Axle Growth</div>
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(99,102,241,0.15)">🔗</div>
+      Data Flow — Luồng dữ liệu
+    </div>
+    <div class="section-desc">Cách các khu vực liên kết và phụ thuộc lẫn nhau trong toàn bộ platform.</div>
+  </div>
+  <div class="flow-full">
+    <div class="flow-stage">
+      <div class="flow-stage-num">1</div>
+      <div class="flow-stage-body">
+        <div class="flow-stage-title">⚙️ Settings — Nền tảng cấu hình</div>
+        <div class="flow-stage-desc">Cấu hình account, kết nối data sources, bật/tắt feature bundles. Mọi thứ bắt đầu từ đây.</div>
+        <div class="flow-stage-nodes">
+          <span class="mini-node">Connectors (Google Ads, HubSpot, Salesforce...)</span>
+          <span class="mini-node">Feature Bundles (CRM, Ecommerce, Phone...)</span>
+          <span class="mini-node">Websites & Locations</span>
+          <span class="mini-node">Users & Permissions</span>
+        </div>
+      </div>
+    </div>
+    <div class="flow-stage">
+      <div class="flow-stage-num" style="background:var(--accent)">2</div>
+      <div class="flow-stage-body">
+        <div class="flow-stage-title">🔬 Data Rules — Định hình & gán nhãn dữ liệu</div>
+        <div class="flow-stage-desc">Khi connectors đã kết nối, Data Rules định nghĩa cấu trúc và ý nghĩa của từng điểm dữ liệu.</div>
+        <div class="flow-stage-nodes">
+          <span class="mini-node">Objects (thực thể: Person, Session, Opportunity)</span>
+          <span class="mini-node">Properties (thuộc tính trên mỗi object)</span>
+          <span class="mini-node">Metrics (chỉ số đo lường)</span>
+          <span class="mini-node">Segments (bộ lọc được đặt tên)</span>
+          <span class="mini-node">Custom Variables (biến tùy chỉnh từ rules)</span>
+          <span class="mini-node">Classifications (AI phân loại page/form)</span>
+        </div>
+      </div>
+    </div>
+    <div class="flow-stage">
+      <div class="flow-stage-num" style="background:var(--amber)">3</div>
+      <div class="flow-stage-body">
+        <div class="flow-stage-title">⚡ Actions — Hành động khi rule khớp</div>
+        <div class="flow-stage-desc">Dựa trên Data Rules, Actions xác định KHI NÀO và LÀM GÌ với dữ liệu đã được label.</div>
+        <div class="flow-stage-nodes">
+          <span class="mini-node">Triggers (điều kiện khi nào)</span>
+          <span class="mini-node">Conversions (ghi nhận giá trị)</span>
+          <span class="mini-node">Send Data (gửi đến Google Ads, Meta, HubSpot...)</span>
+          <span class="mini-node">Scheduled Actions (chạy định kỳ)</span>
+        </div>
+      </div>
+    </div>
+    <div class="flow-stage">
+      <div class="flow-stage-num" style="background:var(--cyan)">4</div>
+      <div class="flow-stage-body">
+        <div class="flow-stage-title">📊 Canvas / Report — Visualize insights</div>
+        <div class="flow-stage-desc">Kết quả từ Rules + Actions được visualize thành charts, KPI cards, dashboards.</div>
+        <div class="flow-stage-nodes">
+          <span class="mini-node">Bar / Line / Pie / Funnel / Sankey charts</span>
+          <span class="mini-node">KPI Cards với sparklines</span>
+          <span class="mini-node">Data binding từ Metrics & Segments</span>
+          <span class="mini-node">Templates sẵn có</span>
+        </div>
+      </div>
+    </div>
+    <div class="flow-stage">
+      <div class="flow-stage-num" style="background:var(--purple)">5</div>
+      <div class="flow-stage-body">
+        <div class="flow-stage-title">🤖 Axle Chat — AI kết nối toàn bộ</div>
+        <div class="flow-stage-desc">AI assistant đọc hiểu toàn bộ context, tự động tạo canvas, điều hướng, phân tích và đề xuất hành động.</div>
+        <div class="flow-stage-nodes">
+          <span class="mini-node">Tạo canvas từ ngôn ngữ tự nhiên</span>
+          <span class="mini-node">Điều hướng app theo lệnh</span>
+          <span class="mini-node">Mở panel, modal, section theo yêu cầu</span>
+          <span class="mini-node">Phân tích và đề xuất insights</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flow-container" style="margin-top:24px">
+    <div class="flow-title">PUBLISH CYCLE — Áp dụng cho tất cả thay đổi</div>
+    <div class="flow-row">
+      <div class="flow-node">✏️ Edit</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-label">auto-save pending</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">📋 Save to Draft</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-label">review changes</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node highlight">🚀 Publish</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" style="background:rgba(16,185,129,0.1);border-color:var(--green);color:var(--green)">✅ Live</div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:12px">Mọi thay đổi ở Data Rules, Actions, Settings đều đi qua cycle này. Publish button nằm trên Sidebar → flyout hiển thị số thay đổi + CTA.</p>
+  </div>
+</div>
+
+<!-- ===== SIDEBAR ===== -->
+<div id="section-sidebar" class="feature-group color-sidebar">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Layout → Sidebar</div>
+    <div class="section-title">
+      <div class="section-icon">🧭</div>
+      Sidebar (Navigation Rail)
+    </div>
+    <div class="section-desc">Thanh điều hướng dọc bên trái, luôn hiển thị. Là trung tâm điều khiển toàn bộ app — navigation, publish, jobs, account.</div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">💎</div>
+        <div class="feature-name">Logo / Home</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Click logo diamond → về tab Home. Điểm neo đầu tiên khi mở app. Flyout hiện full brand wordmark.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">⭐</div>
+        <div class="feature-name">Favorites</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Truy cập nhanh danh sách canvas/dashboard được đánh dấu yêu thích. Flyout hover hiện preview tên.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">💡</div>
+        <div class="feature-name">Insights</div>
+        <span class="feature-status status-soon">Soon</span>
+      </div>
+      <div class="feature-desc">Tab phân tích chuyên sâu. Đang được phát triển — sẽ là nơi tập hợp AI-generated insights.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">📁</div>
+        <div class="feature-name">Projects</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Xem và quản lý các artifacts/projects có thể chia sẻ với team. Độc lập với canvas tab.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">🔬</div>
+        <div class="feature-name">Data Rules</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Điều hướng đến toàn bộ engine xử lý dữ liệu: Objects, Properties, Metrics, Segments, Classifications.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">⚡</div>
+        <div class="feature-name">Actions</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Điều hướng đến Triggers, Conversions, Send Data, Scheduled Actions — layer tự động hóa.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">🚀</div>
+        <div class="feature-name">Publish Flyout</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Xem số drafted changes, publish lên live, xem lịch sử versions, review local changes. 3 trạng thái: có draft / chỉ có local / không có gì.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">💼</div>
+        <div class="feature-name">Jobs</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Xem 5 background jobs gần nhất trong popover. "View all" mở AllJobsModal với toàn bộ lịch sử.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">⚙️</div>
+        <div class="feature-name">Settings</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Điều hướng vào trang cấu hình account: users, connectors, websites, AI settings.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">🏢</div>
+        <div class="feature-name">Account Picker</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Chuyển đổi giữa nhiều accounts; toggle workspace (Production / Playground). Flyout hover hiện tên account + URL.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">👤</div>
+        <div class="feature-name">User Avatar</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Xem thông tin user, mở user settings modal, đăng xuất. Avatar hiện initials hoặc photo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TABS ===== -->
+<div id="section-tabs" class="feature-group">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Layout → Tab Bar</div>
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(6,182,212,0.15)">📑</div>
+      Tab Bar (Account Tabs)
+    </div>
+    <div class="section-desc">Dải tab nằm ngay dưới header, hoạt động như browser tabs — mở nhiều canvas/view cùng lúc, không mất context khi chuyển qua lại.</div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" style="--accent:var(--cyan)">
+      <div class="feature-card-header">
+        <div class="feature-emoji">📌</div>
+        <div class="feature-name">Home Tab (Pinned)</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Tab cố định, không thể đóng. Luôn có điểm quay về tổng quan. Icon pin phân biệt với dynamic tabs.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">🗂️</div>
+        <div class="feature-name">Dynamic Tabs</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Mỗi canvas/view mở ra thêm một tab — làm việc đa nhiệm không giới hạn. URL tự cập nhật theo tab active.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">🔄</div>
+        <div class="feature-name">Switch Tab</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Click để chuyển active canvas. URL thay đổi → reload trang vẫn giữ đúng tab. Cross-fade animation giữa tabs.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">✕</div>
+        <div class="feature-name">Close Tab</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Đóng tab → canvas tự động vào Recent list để mở lại sau. Tab cuối cùng đóng → reset về Home.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">↔️</div>
+        <div class="feature-name">Drag Reorder</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Kéo thả để sắp xếp lại thứ tự tabs theo ý muốn. Vị trí được lưu vào localStorage.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">➕</div>
+        <div class="feature-name">"+" Add Menu</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Dropdown tạo hoặc mở canvas: Blank Canvas, Templates (submenu), Favorites (top 5 + See all), Recent (top 5 + See all).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOME ===== -->
+<div id="section-home" class="feature-group color-home">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Main Content → Home</div>
+    <div class="section-title">
+      <div class="section-icon">🏠</div>
+      Home
+    </div>
+    <div class="section-desc">Tab mặc định sau khi login — dashboard tổng quan hiển thị ngay lập tức các chỉ số quan trọng nhất của account.</div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">📊</div>
+        <div class="feature-name">KPI Cards (4 cards)</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Hiển thị 4 chỉ số quan trọng nhất: Total Sessions, Conversions, Pipeline Value, Ads CPA. Mỗi card có sparkline 12 điểm và delta % so với kỳ trước.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">📉</div>
+        <div class="feature-name">Bar Chart — Campaign Performance</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">So sánh spend vs conversions theo từng campaign (Brand Search, Prospecting, Retargeting, Competitor, PMax). Nhìn thấy ngay campaign nào hiệu quả nhất.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">📈</div>
+        <div class="feature-name">Line Chart — Revenue Trend</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Xu hướng revenue và sessions theo ngày. Hai line trên cùng một biểu đồ để thấy tương quan giữa traffic và doanh thu.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-emoji">🤖</div>
+        <div class="feature-name">AI Summary</div>
+        <span class="feature-status status-live">Live</span>
+      </div>
+      <div class="feature-desc">Block tóm tắt tự động do Axle AI tạo ra — mô tả tình hình tổng thể, điểm đáng chú ý, gợi ý hành động.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DATA RULES ===== -->
+<div id="section-data" class="feature-group color-data">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Main Content → Data Rules</div>
+    <div class="section-title">
+      <div class="section-icon">🔬</div>
+      Data Rules
+    </div>
+    <div class="section-desc">Engine định hình và gán nhãn dữ liệu. Đây là backbone của platform — mọi thứ bên trên (Actions, Canvas, Chat) đều đọc từ catalog được tạo ở đây.</div>
+  </div>
+
+  <!-- Objects -->
+  <div class="group-header" onclick="toggleGroup('g-objects')">
+    <div class="group-icon">🗄️</div>
+    <div class="group-title">Objects <span class="group-subtitle">— Các thực thể dữ liệu</span></div>
+    <span class="group-toggle open" id="toggle-g-objects">▼</span>
+  </div>
+  <div id="g-objects" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Object List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách tất cả objects trong catalog: builtin (Web Session, Person, Company, CRM Opportunity…) và custom. Filter theo data source.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔍</div><div class="feature-name">Object Detail View</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Xem chi tiết một object: properties gắn với nó, metrics liên quan, relationships với objects khác.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🕸️</div><div class="feature-name">Relationship Graph</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Visualize mối quan hệ giữa các objects (VD: Person → Company, Session → Conversion) dạng graph tương tác.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">➕</div><div class="feature-name">Register Custom Object</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Đăng ký object tùy chỉnh vào catalog — tạo thực thể dữ liệu mới ngoài các builtin objects.</div>
+    </div>
+  </div>
+
+  <!-- Properties -->
+  <div class="group-header" onclick="toggleGroup('g-props')">
+    <div class="group-icon">🏷️</div>
+    <div class="group-title">Properties <span class="group-subtitle">— Trường dữ liệu tùy chỉnh</span></div>
+    <span class="group-toggle open" id="toggle-g-props">▼</span>
+  </div>
+  <div id="g-props" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Property List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách tất cả properties (builtin + custom), filter theo object gốc, data type, provenance (AI / custom / builtin).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✏️</div><div class="feature-name">Property Editor / Wizard</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo/sửa property: chọn object gốc, data type (string/number/boolean), viết rule conditions để populate giá trị, liên kết vocabulary nếu là enum.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📚</div><div class="feature-name">Vocabularies link</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Shortcut sang Vocabularies — bộ giá trị cố định cho AI classifiers (VD: industries, page types, form categories).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🙈</div><div class="feature-name">Hide/Show Builtins</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Ẩn các property builtin không cần dùng để giữ catalog gọn gàng. Hidden properties vẫn tồn tại, có thể bật lại.</div>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="group-header" onclick="toggleGroup('g-metrics')">
+    <div class="group-icon">📏</div>
+    <div class="group-title">Metrics <span class="group-subtitle">— Chỉ số đo lường</span></div>
+    <span class="group-toggle open" id="toggle-g-metrics">▼</span>
+  </div>
+  <div id="g-metrics" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Metric List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách metrics (builtin + custom), filter theo object, aggregation type. Mỗi metric có format (currency, percent, number).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧮</div><div class="feature-name">Metric Editor / Wizard</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo metric tùy chỉnh: chọn object, aggregation function (COUNT, SUM, AVG, RATIO…), conditions lọc, format hiển thị.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🎨</div><div class="feature-name">Format Config</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình cách metric hiển thị trên charts và KPI cards: đơn vị tiền tệ, số thập phân, prefix/suffix.</div>
+    </div>
+  </div>
+
+  <!-- Segments -->
+  <div class="group-header" onclick="toggleGroup('g-segments')">
+    <div class="group-icon">🍰</div>
+    <div class="group-title">Segments <span class="group-subtitle">— Bộ lọc được đặt tên</span></div>
+    <span class="group-toggle open" id="toggle-g-segments">▼</span>
+  </div>
+  <div id="g-segments" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Segment List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách segments ("Enterprise Account Sessions", "MQLs", "Returning Visitors"…). Định nghĩa một lần, dùng ở mọi nơi trong reporting.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔧</div><div class="feature-name">Segment Creation Wizard</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo segment: chọn base object, viết rule conditions. 3 loại: Rule-based (IF-THEN), Composed (kết hợp segments), Raw SQL.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⚡</div><div class="feature-name">Materialization Picker</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chọn cách tính segment: real-time query (chính xác, chậm hơn) hoặc pre-computed materialized (nhanh, cập nhật định kỳ).</div>
+    </div>
+  </div>
+
+  <!-- Custom Variables -->
+  <div class="group-header" onclick="toggleGroup('g-cvars')">
+    <div class="group-icon">🔀</div>
+    <div class="group-title">Custom Variables <span class="group-subtitle">— Biến tính từ rules</span></div>
+    <span class="group-toggle open" id="toggle-g-cvars">▼</span>
+  </div>
+  <div id="g-cvars" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Variable Rule List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách rules ghi giá trị vào variables (Blog Section, Page Type, CRM Account Tier…). Filter theo source, rule shape, folder.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📦</div><div class="feature-name">Variable Catalog</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách variable declarations (tên, slug, data type). Tách biệt khỏi rules — nhiều rules có thể cùng ghi vào 1 variable.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⚖️</div><div class="feature-name">Condition-shape Rule</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Rule dạng IF-THEN: khi điều kiện khớp → gán giá trị vào variable. Hỗ trợ multi-group AND/OR logic.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📊</div><div class="feature-name">Lookup Table Rule</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Rule dạng bảng tra cứu: map input field → output variable (VD: path prefix → page type label, ARR band → account tier).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🗂️</div><div class="feature-name">Folder Management</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tổ chức rules vào folders (Marketing, Sales Pipeline, Product Analytics) — độc lập với trigger/conversion folders.</div>
+    </div>
+  </div>
+
+  <!-- Classifications -->
+  <div class="group-header" onclick="toggleGroup('g-class')">
+    <div class="group-icon">🏷️</div>
+    <div class="group-title">Classifications <span class="group-subtitle">— AI phân loại tự động</span></div>
+    <span class="group-toggle open" id="toggle-g-class">▼</span>
+  </div>
+  <div id="g-class" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📄</div><div class="feature-name">Page Classifications</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gán nhãn trang (Page Topic, Page Type) — AI tự phân loại, user có thể override từng record. VD: "pricing page", "blog post".</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📝</div><div class="feature-name">Form Classifications</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gán nhãn form (Form Category: demo request, contact, newsletter…) — AI phân loại theo nội dung form, user override nếu cần.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🚦</div><div class="feature-name">Traffic Source Classifications</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Phân loại nguồn traffic theo customer-authored rules (UTM, referrer…) — dạng lookup table customer tự định nghĩa.</div>
+    </div>
+  </div>
+
+  <!-- Web Platforms -->
+  <div class="group-header" onclick="toggleGroup('g-webplat')">
+    <div class="group-icon">🌐</div>
+    <div class="group-title">Web Platforms <span class="group-subtitle">— Platform đang track</span></div>
+    <span class="group-toggle open" id="toggle-g-webplat">▼</span>
+  </div>
+  <div id="g-webplat" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔌</div><div class="feature-name">Platform Toggles</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Bật/tắt từng platform (Google Ads, HubSpot, Shopify, Intercom…) để kích hoạt các objects/properties tương ứng trong catalog.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔗</div><div class="feature-name">Platform Connection Config</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Sau khi bật platform → liên kết với connector tương ứng để data thực sự chảy vào.</div>
+    </div>
+  </div>
+
+  <!-- Identity -->
+  <div class="group-header" onclick="toggleGroup('g-identity')">
+    <div class="group-icon">🔑</div>
+    <div class="group-title">Identity Rules <span class="group-subtitle">— Nhận dạng người dùng</span></div>
+    <span class="group-toggle open" id="toggle-g-identity">▼</span>
+  </div>
+  <div id="g-identity" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">👤</div><div class="feature-name">Identify People</div><span class="feature-status status-gated">Gated</span></div>
+      <div class="feature-desc">Bật nhận dạng người dùng across web, CRM, phone. Surface object Person + tất cả metrics/segments liên quan vào catalog.</div>
+      <div class="tag" style="background:rgba(168,85,247,0.1);color:var(--purple);border:1px solid rgba(168,85,247,0.2)">⚡ Cần bật Identity Bundle</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🏢</div><div class="feature-name">Identify Companies</div><span class="feature-status status-gated">Gated</span></div>
+      <div class="feature-desc">Bật nhận dạng company (firmographic enrichment — tiết lộ company nào đang visit site). Surface object Company.</div>
+      <div class="tag" style="background:rgba(168,85,247,0.1);color:var(--purple);border:1px solid rgba(168,85,247,0.2)">⚡ Cần bật Identity Bundle</div>
+    </div>
+  </div>
+
+  <!-- Vocabularies -->
+  <div class="group-header" onclick="toggleGroup('g-vocab')">
+    <div class="group-icon">📖</div>
+    <div class="group-title">Vocabularies <span class="group-subtitle">— Bộ giá trị chuẩn cho AI</span></div>
+    <span class="group-toggle open" id="toggle-g-vocab">▼</span>
+  </div>
+  <div id="g-vocab" class="features-grid" style="margin-bottom:8px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Vocabulary List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách shared lists (industries, page types, form categories, buyer personas). Builtin = read-only; custom = có thể chỉnh.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✏️</div><div class="feature-name">Vocabulary Editor</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo/sửa vocabulary: tên, danh sách values, description cho từng value (giúp LLM hiểu khi label mơ hồ).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ACTIONS ===== -->
+<div id="section-actions" class="feature-group color-actions">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Main Content → Actions</div>
+    <div class="section-title">
+      <div class="section-icon">⚡</div>
+      Actions
+    </div>
+    <div class="section-desc">Layer tự động hóa — xác định KHAI NÀO một sự kiện có ý nghĩa và LÀM GÌ tiếp theo. Gồm 3 sub-section chính.</div>
+  </div>
+
+  <!-- Triggers & Conversions -->
+  <div class="group-header" onclick="toggleGroup('g-trig')">
+    <div class="group-icon">🔗</div>
+    <div class="group-title">Triggers & Conversions <span class="group-subtitle">— Điều kiện & ghi nhận giá trị</span></div>
+    <span class="group-toggle open" id="toggle-g-trig">▼</span>
+  </div>
+  <div id="g-trig" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Trigger List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách triggers: tên, type badge (web/CRM/phone/ads), folder, ecommerce flag, 14-day activity sparkline, enable/disable toggle per row.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔧</div><div class="feature-name">Trigger Creation Wizard</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">2 bước: (1) Identity — đặt tên, chọn source type (web/CRM/phone/ads), assign folder; (2) Conditions — viết rule groups với AND/OR logic.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✏️</div><div class="feature-name">Trigger Rule Editor</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Sửa trigger hiện có — multi-group conditions, field pickers theo source type. URL-addressable: mỗi trigger có deep link riêng.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⚡</div><div class="feature-name">Conversion List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách conversions — mỗi conversion "ghi lại giá trị" khi triggers fire. Tab riêng trong cùng trang với Triggers.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">💰</div><div class="feature-name">Conversion Wizard</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo conversion: chọn trigger(s) kích hoạt (positive + blocking), giá trị revenue, currency, điều kiện blocking ngăn ghi nhận.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔗</div><div class="feature-name">Cross-dependency Modal</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Khi xóa trigger → hiện danh sách conversions đang dùng trigger đó. Click-through để sửa conversion trước khi xóa.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🗂️</div><div class="feature-name">Folder Management</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tổ chức triggers/conversions vào folders riêng biệt. Xóa folder → cascade unfile (không xóa rule). Rename folder độc lập.</div>
+    </div>
+  </div>
+
+  <!-- Send Data -->
+  <div class="group-header" onclick="toggleGroup('g-send')">
+    <div class="group-icon">📤</div>
+    <div class="group-title">Send Data <span class="group-subtitle">— Gửi data đến hệ thống bên ngoài</span></div>
+    <span class="group-toggle open" id="toggle-g-send">▼</span>
+  </div>
+  <div id="g-send" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Destination List</div><span class="feature-status status-soon">Soon</span></div>
+      <div class="feature-desc">Danh sách data actions: khi trigger X fire → gửi payload đến Google Ads, Meta, LinkedIn, HubSpot, Salesforce, custom webhook…</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🗺️</div><div class="feature-name">Payload Mapping</div><span class="feature-status status-soon">Soon</span></div>
+      <div class="feature-desc">Cặp: trigger reference + destination + field mapping (field nào của Axle map với field nào của destination).</div>
+    </div>
+  </div>
+
+  <!-- Scheduled Actions -->
+  <div class="group-header" onclick="toggleGroup('g-sched')">
+    <div class="group-icon">📅</div>
+    <div class="group-title">Scheduled Actions <span class="group-subtitle">— Workflow chạy định kỳ</span></div>
+    <span class="group-toggle open" id="toggle-g-sched">▼</span>
+  </div>
+  <div id="g-sched" class="features-grid" style="margin-bottom:8px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⏰</div><div class="feature-name">Scheduled Action List</div><span class="feature-status status-soon">Soon</span></div>
+      <div class="feature-desc">Danh sách jobs định kỳ: báo cáo tự động, agentic execution theo lịch, batch sync. Không cần trigger realtime.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🗓️</div><div class="feature-name">Schedule Config</div><span class="feature-status status-soon">Soon</span></div>
+      <div class="feature-desc">Cấu hình cron schedule, loại action (report / webhook / AI task), target destination và parameters.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS ===== -->
+<div id="section-settings" class="feature-group color-settings">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Main Content → Settings</div>
+    <div class="section-title">
+      <div class="section-icon">⚙️</div>
+      Settings
+    </div>
+    <div class="section-desc">Cấu hình toàn bộ account. Mọi thay đổi đi qua Draft → Publish cycle. Gồm 7 categories chính: General, Plans &amp; Usage, Users &amp; Permissions, Features, Connectors (bao gồm Websites), Axle AI, Privacy &amp; Consent.</div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-acct')">
+    <div class="group-icon">⚙️</div>
+    <div class="group-title">General Settings</div>
+    <span class="group-toggle open" id="toggle-g-acct">▼</span>
+  </div>
+  <div id="g-acct" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🏷️</div><div class="feature-name">Account Info</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tên account, business context, AI context, competitor domains. Thông tin cơ bản hiển thị xuyên suốt platform.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🗄️</div><div class="feature-name">Data Retention</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình thời gian lưu trữ dữ liệu theo policy của tổ chức (30 ngày / 1 năm / không giới hạn…).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📜</div><div class="feature-name">Agreements</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Xem và quản lý các hợp đồng, policy đã ký với ListenLayer. Lịch sử ký kết có thể audit.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🤖</div><div class="feature-name">Write-back Automation</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình cách AI classifications được áp dụng: auto-publish (tự động live), save to draft (để review), hoặc propose for review (cần approve).</div>
+    </div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-plans')">
+    <div class="group-icon">💳</div>
+    <div class="group-title">Plans and Usage</div>
+    <span class="group-toggle open" id="toggle-g-plans">▼</span>
+  </div>
+  <div id="g-plans" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📊</div><div class="feature-name">Plan Overview</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Xem plan hiện tại, giới hạn, và tình trạng sử dụng. So sánh plans, upgrade/downgrade.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧠</div><div class="feature-name">Intelligence Credits</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Theo dõi lượng Intelligence Credits đã dùng — đơn vị tính cho các tính năng AI (classification, chat, analysis).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📞</div><div class="feature-name">Phone Intelligence Usage</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Theo dõi lượng phút Phone Intelligence đã dùng trong kỳ billing hiện tại.</div>
+    </div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-users')">
+    <div class="group-icon">👥</div>
+    <div class="group-title">Users & Permissions</div>
+    <span class="group-toggle open" id="toggle-g-users">▼</span>
+  </div>
+  <div id="g-users" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">👥</div><div class="feature-name">Members Tab</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách thành viên, role, trạng thái invite. Có thể filter, search theo tên/email/role.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✉️</div><div class="feature-name">Invite Member</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gửi invite qua email, assign role ngay khi invite. Quản lý pending invites chưa được chấp nhận.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🛡️</div><div class="feature-name">Roles & Permissions</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo custom roles với fine-grained permissions: read/write/admin từng feature area. Editor định nghĩa permission set.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔑</div><div class="feature-name">API Keys</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo và quản lý API keys cho integrations programmatic. Xem scopes, expiry, usage của từng key.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🏷️</div><div class="feature-name">Tags</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo tags để phân nhóm members (VD: "Engineering", "Marketing"). Gán tags cho permission scoping.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Audit Log</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Lịch sử toàn bộ thay đổi trong account — ai làm gì, lúc nào. Filter theo user, action type, thời gian.</div>
+    </div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-features')">
+    <div class="group-icon">🧩</div>
+    <div class="group-title">Features (Feature Bundles)</div>
+    <span class="group-toggle open" id="toggle-g-features">▼</span>
+  </div>
+  <div id="g-features" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧩</div><div class="feature-name">Feature Bundles</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Bật/tắt Feature Bundles: CRM tracking, Paid Ads, Ecommerce, Phone Call Tracking, Identity… Mỗi bundle unlock objects/properties tương ứng trong catalog.</div>
+    </div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-conn')">
+    <div class="group-icon">🔌</div>
+    <div class="group-title">Connectors</div>
+    <span class="group-toggle open" id="toggle-g-conn">▼</span>
+  </div>
+  <div id="g-conn" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Connector List</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Danh sách connections (Google Ads, HubSpot, Salesforce, Stripe…), filter theo category, status. Enable/disable toggle per row.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">➕</div><div class="feature-name">Add Connection</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Wizard slide-out thêm connection mới: chọn provider, điền credentials/OAuth flow. Multi-instance support (5 Salesforce orgs cùng lúc).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✏️</div><div class="feature-name">Edit Connection</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Sửa config connection hiện có: re-authenticate, thay đổi settings, update credentials. Thay đổi ngay tức thì (không qua draft).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🌍</div><div class="feature-name">Websites Connection</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Connection đặc biệt quản lý websites đang track — danh sách domains, cấu hình location grouping. Mở trang full-screen riêng (không phải slideout thông thường).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📜</div><div class="feature-name">Tracking Script</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Hiển thị snippet cài đặt (<code>stub.js</code> + <code>ll.js?id=ACCOUNT_ID</code>) để paste vào mọi trang website. Có nút copy. Nằm ở đầu trang Websites và trong slideout "Add Websites". Snippet tự động điền đúng account ID và workspace (production / playground).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📍</div><div class="feature-name">Location Grouping</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Nhóm nhiều domain vào một "location" (US, EU, APAC…) để phân tách data theo vùng địa lý. Quản lý trong trang Websites.</div>
+    </div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-ai')">
+    <div class="group-icon">🤖</div>
+    <div class="group-title">Axle AI (Knowledge Base / Skills / Memory)</div>
+    <span class="group-toggle open" id="toggle-g-ai">▼</span>
+  </div>
+  <div id="g-ai" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📚</div><div class="feature-name">Knowledge Base</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Upload tài liệu nội bộ (pricing deck, ICP, brand guide…) để AI học context. Auto-generated business profiles. Scheduled analyses định kỳ.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔨</div><div class="feature-name">Skills</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Catalog các agent workflows team có thể invoke từ chat. Cấu hình inputs, outputs, permissions, trigger conditions cho từng skill.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧠</div><div class="feature-name">Memory</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Facts Axle nhớ về account: conventions, KPI definitions, terminology, business rules. Shared toàn account. Thêm/sửa/xóa từng memory entry.</div>
+    </div>
+  </div>
+
+  <div class="group-header" onclick="toggleGroup('g-privacy')">
+    <div class="group-icon">🛡️</div>
+    <div class="group-title">Privacy and Consent</div>
+    <span class="group-toggle open" id="toggle-g-privacy">▼</span>
+  </div>
+  <div id="g-privacy" class="features-grid" style="margin-bottom:8px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔒</div><div class="feature-name">Data Handling</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình cách platform xử lý dữ liệu cá nhân — tuân thủ GDPR, CCPA. Quy định data anonymization, PII masking.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✅</div><div class="feature-name">Consent Settings</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình tích hợp CMP (OneTrust, Cookiebot, CookieYes…) — SDK tự động tôn trọng consent signal của user trước khi collect data.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CANVAS ===== -->
+<div id="section-canvas" class="feature-group color-canvas">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Main Content → Canvas</div>
+    <div class="section-title">
+      <div class="section-icon">📊</div>
+      Canvas / Dashboard / Report
+    </div>
+    <div class="section-desc">Builder visualization drag-and-drop — tạo báo cáo và dashboard tương tác từ dữ liệu trong catalog. AI có thể tạo canvas tự động từ lệnh ngôn ngữ tự nhiên.</div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔄</div><div class="feature-name">Edit / Preview Mode</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Toggle giữa chế độ chỉnh sửa (drag-drop) và preview kết quả cuối. Mặc định: canvas mới mở Edit, canvas cũ mở Preview.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🎯</div><div class="feature-name">Canvas Grid</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Khu vực drag-drop tự do — đặt và resize chart blocks theo ý muốn. Grid-based layout cho layout gọn gàng.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">➕</div><div class="feature-name">Add Chart</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Picker chọn loại chart: Bar, Line, Pie, Funnel, Sankey, Table, KPI Card, Text block. Registry-based — loại mới thêm vào không cần sửa code.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🗂️</div><div class="feature-name">Data Picker</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chọn metric + dimension + filters cho mỗi chart từ catalog. Gợi ý tự động theo loại chart đang chọn.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🎨</div><div class="feature-name">Chart Settings Form</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình từng chart: màu sắc (color picker, blend mode), nhãn, axis labels, groupBy dimension, comparisons.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📅</div><div class="feature-name">Date Scope Picker</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chọn khoảng thời gian (date range) + comparison period (so với tuần trước, tháng trước…). Presets + custom range.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📑</div><div class="feature-name">Page Navigator</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Canvas có thể có nhiều pages — navigate giữa các trang trong cùng canvas. URL addressable (mỗi page có segment riêng).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📐</div><div class="feature-name">Canvas Templates</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Tạo canvas từ template có sẵn (đã setup chart layout, data bindings mẫu). "View all templates" modal với search.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔗</div><div class="feature-name">Share Modal</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chia sẻ canvas dưới dạng read-only link. Người nhận xem mà không cần login vào platform.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📥</div><div class="feature-name">Export</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Export canvas sang CSV (data), Markdown (nội dung), hoặc in trực tiếp. Controls nằm ở canvas header.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🤖</div><div class="feature-name">AI-generated Canvas</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Axle Chat có thể tạo canvas tự động từ lệnh ngôn ngữ tự nhiên ("tạo dashboard pipeline Q4"). Mở ngay tab mới.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">💾</div><div class="feature-name">Auto-save (D1)</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Mọi thay đổi debounce 2 giây rồi persist vào database. Tab reload / mở lại không mất data. Toast cảnh báo nếu save thất bại.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAT ===== -->
+<div id="section-chat" class="feature-group color-chat">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Main Content → Axle Chat</div>
+    <div class="section-title">
+      <div class="section-icon">🤖</div>
+      Axle Chat (AI Assistant)
+    </div>
+    <div class="section-desc">AI assistant tích hợp sâu vào toàn bộ app — không chỉ là chatbox thông thường. Chat có thể tạo canvas, điều hướng app, mở panels và phân tích dữ liệu.</div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">♾️</div><div class="feature-name">Evergreen Session</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Session chat liên tục, không reset khi chuyển tab. AI nhớ context xuyên suốt phiên làm việc — hỏi follow-up không cần nhắc lại context.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📌</div><div class="feature-name">Docked Mode</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chat hiển thị như cột bên trái Main Content, luôn visible. Phù hợp cho desktop — làm việc song song với canvas.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🪟</div><div class="feature-name">Floating Mode</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chat nổi tự do, draggable — kéo đặt bất kỳ đâu trên màn hình. Tự động chuyển sang floating khi mở expanded canvas view.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📱</div><div class="feature-name">Mobile Mini-dock</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Trên mobile: compact bar ở bottom khi chat đóng, tap → mở full-screen chat. Thay thế FAB button của desktop.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📊</div><div class="feature-name">Tạo Canvas từ Chat</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gõ lệnh tự nhiên → AI tạo canvas mới với charts/data tự động, mở ngay tab trong app. VD: "tạo dashboard pipeline tháng này".</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧭</div><div class="feature-name">Điều hướng App</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">AI có thể mở tab, navigate đến section cụ thể, mở slide-out panels, modals theo lệnh của user.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🃏</div><div class="feature-name">Canvas Artifact Cards</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">AI trả về card link có thể click để focus tab canvas tương ứng. Rich preview với tên và type của canvas.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⚡</div><div class="feature-name">WebSocket Realtime</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chat kết nối realtime qua WebSocket, không cần poll. Response streaming — chữ xuất hiện từng phần ngay khi AI tạo ra.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== AI ZONES ===== -->
+<div id="section-ai-zones" class="feature-group">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Phân tích sản phẩm → Các vùng AI</div>
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(168,85,247,0.15)">✨</div>
+      Các vùng AI trong ListenLayer — Góc nhìn Product Manager
+    </div>
+    <div class="section-desc">
+      ListenLayer có một AI agent tên <strong>Axle</strong> — <em>Growth Intelligence Agent</em>. Axle không phải là chatbot đơn thuần mà là một thành viên thứ hai trong app: hiểu context tài khoản, tự làm việc trong giao diện, và học theo thời gian. Có 6 vùng AI chính.
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-pill"><span class="stat-num" style="color:var(--purple)">6</span><span class="stat-lbl">Vùng AI</span></div>
+    <div class="stat-pill"><span class="stat-num" style="color:var(--green)">2</span><span class="stat-lbl">Vùng Live</span></div>
+    <div class="stat-pill"><span class="stat-num" style="color:var(--amber)">4</span><span class="stat-lbl">Đang phát triển</span></div>
+    <div class="stat-pill"><span class="stat-num" style="color:var(--cyan)">xAI Grok</span><span class="stat-lbl">LLM backend</span></div>
+  </div>
+
+  <!-- Vùng 1: Axle Chat -->
+  <div class="group-header" onclick="toggleGroup('g-ai-chat')">
+    <div class="group-icon" style="background:rgba(168,85,247,0.15)">💬</div>
+    <div class="group-title">Vùng 1 — Axle Chat <span class="group-subtitle">Trợ lý hội thoại</span></div>
+    <span class="group-badge" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.25)">Live (demo)</span>
+    <span class="group-toggle open" id="toggle-g-ai-chat">▼</span>
+  </div>
+  <div id="g-ai-chat" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">♾️</div><div class="feature-name">Evergreen Session</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Hội thoại thường trực, không bao giờ đóng. AI nhớ toàn bộ context qua lại giữa các lần dùng. Mỗi user có 1 evergreen session riêng trên workspace.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📁</div><div class="feature-name">Project Sessions</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Tab hội thoại riêng gắn với từng dự án (Q1 Attribution, Pricing Optimization…). Tạo context riêng cho mỗi chiến dịch/initiative. Chưa lưu thật vào backend.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧭</div><div class="feature-name">Điều hướng App</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gõ: "đưa tôi đến Segments" → Axle navigate app ngay, không cần click menu. Hỗ trợ subpath: "mở Settings → Connectors". Demo script đã wired.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📂</div><div class="feature-name">Mở Panel theo tên</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gõ: "mở trigger Purchase Completed" → Axle resolve tên ra ID, mở đúng slideout panel. Fallback: liệt kê các item matching nếu tên không khớp chính xác.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🛑</div><div class="feature-name">Interrupt & Stop</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Nút Stop hiện trong lúc AI đang trả lời. User có thể ngắt giữa chừng. Axle nhận tín hiệu interrupt và dừng turn hiện tại.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📎</div><div class="feature-name">File Attachment</div><span class="feature-status status-soon">Soon</span></div>
+      <div class="feature-desc">UI picker đã có trong code nhưng chưa kết nối backend. Cho phép đính kèm file để AI phân tích nội dung.</div>
+    </div>
+  </div>
+  <div class="note-block" style="border-left:3px solid var(--purple);margin-bottom:24px;">
+    <div class="note-block-title" style="font-size:12px;">⚙️ Kỹ thuật</div>
+    <p>WebSocket realtime qua <span class="code-inline">wss://HOST/api/chat/session/{account_id}/{session_id}</span>. Auth: Firebase ID token qua <span class="code-inline">Sec-WebSocket-Protocol</span>. Dev mode dùng demo transport scripted; prod mode kết nối real AI agent. Toggle: <span class="code-inline">VITE_AXLE_REAL_AGENT=1</span>.</p>
+  </div>
+
+  <!-- Vùng 2: Axle Analysis -->
+  <div class="group-header" onclick="toggleGroup('g-ai-analysis')">
+    <div class="group-icon" style="background:rgba(99,102,241,0.15)">✍️</div>
+    <div class="group-title">Vùng 2 — Axle Analysis <span class="group-subtitle">Narrative Insights trên Canvas</span></div>
+    <span class="group-badge" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.25)">Live</span>
+    <span class="group-toggle open" id="toggle-g-ai-analysis">▼</span>
+  </div>
+  <div id="g-ai-analysis" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✨</div><div class="feature-name">Analysis Card trên Canvas</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Ô "Axle Analysis" trên mỗi canvas/section — nền gradient, icon Sparkles, text markdown với bold highlight màu accent. Empty state: "Ask Axle to write an analysis, or type your own."</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📝</div><div class="feature-name">Narrative Generation</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Axle đọc dữ liệu canvas và viết đoạn phân tích narrative — chuyển số liệu thành câu chuyện có thể share với stakeholder. Highlight từ khóa quan trọng bằng màu accent.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✏️</div><div class="feature-name">Manual Override</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">User có thể tự gõ hoặc chỉnh sửa analysis sau khi Axle viết bản đầu. Không bắt buộc dùng AI — có thể tự viết hoàn toàn.</div>
+    </div>
+  </div>
+
+  <!-- Vùng 3: Chart Authoring -->
+  <div class="group-header" onclick="toggleGroup('g-ai-charts')">
+    <div class="group-icon" style="background:rgba(6,182,212,0.15)">📊</div>
+    <div class="group-title">Vùng 3 — Intelligent Canvas Authoring <span class="group-subtitle">AI tạo chart và dashboard</span></div>
+    <span class="group-badge" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.25)">Live (demo)</span>
+    <span class="group-toggle open" id="toggle-g-ai-charts">▼</span>
+  </div>
+  <div id="g-ai-charts" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">👁️</div><div class="feature-name">Inline Preview (trong Chat)</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">AI tạo chart nhỏ hiện ngay trong chat bubble. User thấy trước khi quyết định đặt lên canvas. Các loại hỗ trợ: KPI Card, Line Chart, Bar Chart, Area Chart.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔲</div><div class="feature-name">Preview + "Add to Canvas"</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Chart hiện đầy đủ trong chat bubble kèm nút "Add to Canvas". User click → canvas tab mới mở ra, chart được đặt vào. Luồng thủ công — user kiểm soát.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⚡</div><div class="feature-name">Auto-commit (Không cần click)</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Gõ "Just build it" → AI tự tạo chart, tự mở canvas tab, tự đặt chart lên. Không cần user click gì. Chat hiển thị thẻ nhỏ dẫn link đến canvas vừa tạo.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🏗️</div><div class="feature-name">Artifact Lifecycle</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Pipeline 3 bước: Inline (thumbnail chat) → Preview (full render + action bar) → Canvas (committed, editable). Cùng ArtifactSpec shape, chỉ surface thay đổi.</div>
+    </div>
+  </div>
+  <div class="note-block" style="border-left:3px solid var(--cyan);margin-bottom:24px;">
+    <div class="note-block-title" style="font-size:12px;">🎯 Giá trị PM</div>
+    <p>Thay vì mất 30 phút setup dashboard thủ công, user hỏi bằng ngôn ngữ tự nhiên → AI tạo xong trong vài giây. Sau đó có thể chỉnh sửa như bình thường. Phù hợp với user không biết SQL hoặc không quen drag-drop builder.</p>
+  </div>
+
+  <!-- Vùng 4: Auto-Classification -->
+  <div class="group-header" onclick="toggleGroup('g-ai-classify')">
+    <div class="group-icon" style="background:rgba(16,185,129,0.15)">🏷️</div>
+    <div class="group-title">Vùng 4 — Auto-Classification <span class="group-subtitle">AI tự gán nhãn trang và form</span></div>
+    <span class="group-badge" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.25)">Live (backend active)</span>
+    <span class="group-toggle open" id="toggle-g-ai-classify">▼</span>
+  </div>
+  <div id="g-ai-classify" class="features-grid" style="margin-bottom:16px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📄</div><div class="feature-name">Page Classification</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Axle tự gán nhãn mỗi trang: <strong>Topic</strong> (chủ đề), <strong>Sub-topic</strong>, <strong>Page Type</strong> (checkout, blog, product…), <strong>Summary</strong> (AI viết). Chạy ngầm, không cần trigger.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📋</div><div class="feature-name">Form Classification</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Axle tự gán nhãn mỗi form: <strong>Name</strong>, <strong>Category</strong> (lead-capture, contact, newsletter…), <strong>Purpose</strong>. Nhận biết platform (HubSpot, Gravity Forms, native).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✅</div><div class="feature-name">Badge "From Axle"</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Badge xanh "From Axle" với Sparkles icon — AI tự phân loại, chưa ai sửa. User biết ngay đâu là AI, đâu là manual. Giúp build trust với hệ thống.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">✏️</div><div class="feature-name">Manual Override</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">User override AI classification inline hoặc qua slideout. Badge đổi thành "Overridden" (màu tím). Override được bảo vệ — không bao giờ bị AI ghi đè lại.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">⚠️</div><div class="feature-name">Divergent Detection (Form)</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Badge cam "Divergent" khi cùng form nhưng AI phân loại khác nhau ở các trang khác nhau. User giải quyết: chọn phân loại nào đúng cho toàn bộ instances.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔄</div><div class="feature-name">Write-back Automation</div><span class="feature-status status-live">Live</span></div>
+      <div class="feature-desc">Cấu hình trong Settings: AI classifications được apply theo chế độ nào — auto-publish, save to draft, hoặc propose for review. Kiểm soát mức độ tự động.</div>
+    </div>
+  </div>
+  <div class="note-block" style="border-left:3px solid var(--green);margin-bottom:24px;">
+    <div class="note-block-title" style="font-size:12px;">🎯 Giá trị PM</div>
+    <p>Thay vì team ngồi tag thủ công hàng trăm trang và form, Axle làm tự động. Team chỉ cần review và override khi sai. Mở ra khả năng <strong>segment theo nội dung</strong> không cần setup phức tạp — ví dụ: <em>"Tất cả visitors đã xem checkout page"</em> hoặc <em>"Người điền form lead-capture"</em>.</p>
+    <p style="margin-top:8px;"><strong>Pipeline kỹ thuật:</strong> SDK thu thập page content → Processor Stage 2 → xAI Grok LLM phân loại → BigQuery → Edge KV enrichment → mỗi pageview event được gắn classification tự động.</p>
+  </div>
+
+  <!-- Vùng 5: AI Settings -->
+  <div class="group-header" onclick="toggleGroup('g-ai-settings')">
+    <div class="group-icon" style="background:rgba(100,116,139,0.2)">⚙️</div>
+    <div class="group-title">Vùng 5 — AI Settings <span class="group-subtitle">Bộ nhớ và cấu hình cho Axle</span></div>
+    <span class="group-badge" style="background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.25)">UI Stub</span>
+    <span class="group-toggle open" id="toggle-g-ai-settings">▼</span>
+  </div>
+  <div id="g-ai-settings" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📚</div><div class="feature-name">Knowledge Base</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Upload tài liệu nội bộ (pricing deck, ICP, brand guide, product roadmap) để Axle hiểu context kinh doanh khi trả lời. Auto-generated business profiles. Scheduled analyses định kỳ.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🔨</div><div class="feature-name">Skills</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Cấu hình các agent workflows cố định team có thể invoke từ chat — "run weekly attribution report", "check paid search health". Inputs, outputs, permissions, trigger conditions.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">🧠</div><div class="feature-name">Memory</div><span class="feature-status status-soon">Stub</span></div>
+      <div class="feature-desc">Facts Axle ghi nhớ về account: conventions, KPI definitions, terminology — ví dụ: "Chúng tôi gọi conversion là qualified lead, không phải sign-up". Shared toàn account — mọi thành viên benefit.</div>
+    </div>
+  </div>
+
+  <!-- Vùng 6: Insights -->
+  <div class="group-header" onclick="toggleGroup('g-ai-insights')">
+    <div class="group-icon" style="background:rgba(245,158,11,0.15)">💡</div>
+    <div class="group-title">Vùng 6 — Insights Tab <span class="group-subtitle">Hub phân tích toàn diện</span></div>
+    <span class="group-badge" style="background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.25)">Coming Soon</span>
+    <span class="group-toggle open" id="toggle-g-ai-insights">▼</span>
+  </div>
+  <div id="g-ai-insights">
+    <div class="note-block" style="border-left:3px solid var(--amber);margin-bottom:16px;">
+      <div class="note-block-title">📌 Trạng thái hiện tại</div>
+      <p>Insights tab hiện chỉ là <strong>một dòng placeholder</strong>: <span class="code-inline">Insights View (Coming Soon)</span>. Icon Lightbulb trong sidebar và tab đã hoạt động — click mở tab — nhưng nội dung trống hoàn toàn. Toàn bộ tính năng là tầm nhìn chi tiết trong <strong>Plan 80</strong>.</p>
+    </div>
+    <div class="features-grid" style="margin-bottom:16px">
+      <div class="feature-card">
+        <div class="feature-card-header"><div class="feature-emoji">📑</div><div class="feature-name">Reports Sub-section</div><span class="feature-status status-soon">Planned</span></div>
+        <div class="feature-desc">Danh sách reports đã lưu + tạo mới. Mỗi report mở thành canvas tab riêng. AI tạo report từ ngôn ngữ tự nhiên. Reports có thể lưu, share, schedule gửi email.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header"><div class="feature-emoji">📊</div><div class="feature-name">Dashboards Sub-section</div><span class="feature-status status-soon">Planned</span></div>
+        <div class="feature-desc">Tập hợp nhiều reports trên một canvas. Templates có sẵn: traffic, conversions, pipeline, ads performance. AI build tự động hoặc user tạo thủ công.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header"><div class="feature-emoji">👤</div><div class="feature-name">People & Companies Sub-section</div><span class="feature-status status-soon">Planned</span></div>
+        <div class="feature-desc">Tra cứu từng người đã visit website, tra cứu công ty, segment builder. Xem toàn bộ lịch sử tương tác (sessions, calls, form submissions, ad clicks, CRM events).</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header"><div class="feature-emoji">🎬</div><div class="feature-name">Session Replay Canvas</div><span class="feature-status status-soon">Planned</span></div>
+        <div class="feature-desc">Video replay toàn bộ session (rrweb). Timeline event markers: clicks, form starts, scroll, conversions. Sidebar: pages visited, device, traffic source. Speed: 1x/2x/4x.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header"><div class="feature-emoji">📞</div><div class="feature-name">Call Player Canvas</div><span class="feature-status status-soon">Planned</span></div>
+        <div class="feature-desc">Audio player + transcript đồng bộ. Speaker diarization. Click transcript → nhảy đến thời điểm đó. AI Call Intelligence sidebar: tóm tắt, sentiment, action items, customer intent.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header"><div class="feature-emoji">🔔</div><div class="feature-name">Proactive Insights</div><span class="feature-status status-soon">Planned</span></div>
+        <div class="feature-desc">Chat bubble hiện notification dot khi Axle phát hiện bất thường. Click → "Meta Ads CPC tăng 45% hôm qua. Muốn tôi điều tra không?" → AI mở canvas phân tích.</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:8px;text-align:center;">→ Xem chi tiết đầy đủ tại mục <a href="#" onclick="showSection('insights');return false;" style="color:var(--accent2)">Insights Tab</a> trong sidebar</p>
+  </div>
+
+  <!-- Ma trận tổng hợp -->
+  <div class="group-header" onclick="toggleGroup('g-ai-matrix')" style="margin-top:8px">
+    <div class="group-icon" style="background:rgba(99,102,241,0.15)">📊</div>
+    <div class="group-title">Ma trận giá trị sản phẩm</div>
+    <span class="group-toggle open" id="toggle-g-ai-matrix">▼</span>
+  </div>
+  <div id="g-ai-matrix" style="margin-bottom:8px">
+    <div class="note-block">
+      <table class="note-table">
+        <thead>
+          <tr><th>Vùng AI</th><th>User mục tiêu</th><th>Job to be done</th><th>Trạng thái</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Axle Chat</strong></td><td>Analyst, Marketer</td><td>Hỏi đáp về data không cần SQL</td><td class="note-tag-roadmap">Demo wired</td></tr>
+          <tr><td><strong>Axle Analysis</strong></td><td>Report creator, Manager</td><td>Biến số liệu thành câu chuyện</td><td class="note-tag-live">Live</td></tr>
+          <tr><td><strong>Chart Authoring</strong></td><td>Analyst, Marketer</td><td>Tạo dashboard nhanh từ ngôn ngữ tự nhiên</td><td class="note-tag-roadmap">Demo wired</td></tr>
+          <tr><td><strong>Page Classification</strong></td><td>Marketing Ops, Analyst</td><td>Hiểu nội dung website không cần tag tay</td><td class="note-tag-live">Live</td></tr>
+          <tr><td><strong>Form Classification</strong></td><td>Marketing Ops, RevOps</td><td>Hiểu form conversion không cần setup phức tạp</td><td class="note-tag-live">Live</td></tr>
+          <tr><td><strong>Knowledge Base</strong></td><td>Account Admin</td><td>Cho Axle hiểu context kinh doanh</td><td class="note-tag-roadmap">Stub</td></tr>
+          <tr><td><strong>Skills</strong></td><td>Admin, Power user</td><td>Cấu hình workflow tự động</td><td class="note-tag-roadmap">Stub</td></tr>
+          <tr><td><strong>Memory</strong></td><td>Account Admin</td><td>Dạy Axle quy ước nội bộ</td><td class="note-tag-roadmap">Stub</td></tr>
+          <tr><td><strong>Insights Tab</strong></td><td>Analyst, Manager</td><td>Hub phân tích toàn diện có AI</td><td class="note-tag-roadmap">Coming Soon</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INSIGHTS TAB ===== -->
+<div id="section-insights" class="feature-group">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Phân tích sản phẩm → Insights Tab (Plan 80)</div>
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(245,158,11,0.15)">💡</div>
+      Insights Tab — Thiết kế chi tiết
+    </div>
+    <div class="section-desc">
+      Insights là <strong>1 trong 5 mục điều hướng chính</strong> theo Plan 80. Định nghĩa: <em>"Everything about understanding your data. Read-only — viewing, exploring, analyzing."</em> Hiện tại là placeholder hoàn toàn — toàn bộ thiết kế đã chi tiết nhưng chưa có implementation nào.
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-pill"><span class="stat-num" style="color:var(--amber)">0%</span><span class="stat-lbl">Implemented</span></div>
+    <div class="stat-pill"><span class="stat-num" style="color:var(--purple)">3</span><span class="stat-lbl">Sub-sections planned</span></div>
+    <div class="stat-pill"><span class="stat-num" style="color:var(--cyan)">11</span><span class="stat-lbl">Canvas templates</span></div>
+    <div class="stat-pill"><span class="stat-num" style="color:var(--text2)">Plan 80</span><span class="stat-lbl">Spec document</span></div>
+  </div>
+
+  <!-- 3 đường vào Insights -->
+  <div class="group-header" onclick="toggleGroup('g-ins-paths')">
+    <div class="group-icon" style="background:rgba(245,158,11,0.15)">🛣️</div>
+    <div class="group-title">3 đường vào Insights — Cùng đến 1 nơi</div>
+    <span class="group-toggle open" id="toggle-g-ins-paths">▼</span>
+  </div>
+  <div id="g-ins-paths" style="margin-bottom:24px">
+    <div class="flow-container">
+      <div class="flow-title">MỌI ĐƯỜNG ĐỀU KẾT THÚC TẠI CANVAS TAB</div>
+      <div class="flow-row">
+        <div class="flow-node">💬 Hỏi Axle<br><span style="font-size:11px;color:var(--text3)">"Show me Google Ads performance"</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">🔍 AI query BigQuery</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node highlight">📊 Canvas tab mới<br><span style="font-size:11px">"Google Ads — May 2026"</span></div>
+      </div>
+      <div class="flow-row" style="margin-top:8px">
+        <div class="flow-node">🧭 Click menu<br><span style="font-size:11px;color:var(--text3)">Insights → Reports → Saved report</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">📂 Load saved canvas</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node highlight">📊 Canvas tab mở<br><span style="font-size:11px">Data mới nhất</span></div>
+      </div>
+      <div class="flow-row" style="margin-top:8px">
+        <div class="flow-node">📌 Pinned tab<br><span style="font-size:11px;color:var(--text3)">"Weekly Campaign Report"</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">🔄 Re-run queries</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node highlight">📊 Canvas tab pin<br><span style="font-size:11px">Luôn sẵn sàng</span></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:8px;padding:0 4px">Điểm chốt: AI tạo, user navigate, hay load bookmark — cả 3 đều ra cùng một canvas tab. User không phân biệt được nguồn gốc khi đang xem.</p>
+  </div>
+
+  <!-- 3 Sub-sections -->
+  <div class="group-header" onclick="toggleGroup('g-ins-subs')">
+    <div class="group-icon" style="background:rgba(245,158,11,0.15)">📂</div>
+    <div class="group-title">3 Sub-sections của Insights</div>
+    <span class="group-toggle open" id="toggle-g-ins-subs">▼</span>
+  </div>
+  <div id="g-ins-subs" class="features-grid" style="margin-bottom:24px">
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📑</div><div class="feature-name">Reports</div><span class="feature-status status-soon">Planned</span></div>
+      <div class="feature-desc">Danh sách reports đã lưu. Tạo mới qua AI hoặc thủ công. Mỗi report mở thành canvas tab. Có thể share link read-only hoặc schedule gửi email tự động.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">📊</div><div class="feature-name">Dashboards</div><span class="feature-status status-soon">Planned</span></div>
+      <div class="feature-desc">Collection nhiều reports trên một canvas. Templates: traffic overview, conversion dashboard, pipeline view, ads performance. AI compose tự động hoặc user drag-drop.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header"><div class="feature-emoji">👥</div><div class="feature-name">People & Companies</div><span class="feature-status status-soon">Planned</span></div>
+      <div class="feature-desc">Identity resolution outputs. Tra cứu người dùng, công ty, segment builder. Full activity timeline per person — web sessions, phone calls, form submissions, CRM events, ad clicks.</div>
+    </div>
+  </div>
+
+  <!-- 3 Rendering Strategies -->
+  <div class="group-header" onclick="toggleGroup('g-ins-strat')">
+    <div class="group-icon" style="background:rgba(6,182,212,0.15)">🏗️</div>
+    <div class="group-title">3 Rendering Strategies — Cách Canvas hiển thị nội dung</div>
+    <span class="group-toggle open" id="toggle-g-ins-strat">▼</span>
+  </div>
+  <div id="g-ins-strat" style="margin-bottom:24px">
+    <div class="note-block" style="border-left:3px solid var(--cyan)">
+      <div class="note-block-title">📐 Strategy 1 — Predefined Canvas (Cố định hoàn toàn)</div>
+      <p>Complete React page components — layout cố định, fields cố định. AI không generate — AI chỉ mở chúng lên bằng tên. Dùng cho: settings, profiles, session replay, call player.</p>
+      <table class="note-table" style="margin-top:8px">
+        <thead><tr><th>Canvas</th><th>Nội dung</th></tr></thead>
+        <tbody>
+          <tr><td><span class="code-inline">person-profile</span></td><td>Tên, email, công ty, role + timeline: web sessions (→ replay), phone calls (→ player), form submissions, CRM events, ad clicks</td></tr>
+          <tr><td><span class="code-inline">company-profile</span></td><td>Domain, nhân viên, doanh thu, ICP fit, pipeline deals, web traffic toàn bộ người trong công ty</td></tr>
+          <tr><td><span class="code-inline">session-replay</span></td><td>Video replay rrweb + timeline event markers + speed control 1x/2x/4x + session metadata sidebar</td></tr>
+          <tr><td><span class="code-inline">call-player</span></td><td>Audio player + transcript đồng bộ + speaker diarization + AI Call Intelligence (summary, sentiment, action items, customer intent)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-block" style="border-left:3px solid var(--accent);margin-top:12px">
+      <div class="note-block-title">📐 Strategy 2 — Template Canvas (Layout cố định, AI điền dữ liệu)</div>
+      <p>Layout thiết kế sẵn, nhất quán và đẹp. AI chọn DATA để điền vào slots — không tự tạo layout. Đảm bảo visual quality dù AI content thay đổi mỗi lần.</p>
+      <table class="note-table" style="margin-top:8px">
+        <thead><tr><th>Template</th><th>Dùng để trả lời</th><th>Slots chính</th></tr></thead>
+        <tbody>
+          <tr><td><span class="code-inline">metric-overview</span></td><td>Tổng quan KPI tháng này</td><td>4 KPI cards + main chart + detail table</td></tr>
+          <tr><td><span class="code-inline">trend-analysis</span></td><td>Xu hướng theo thời gian</td><td>Line chart + comparison table + AI summary</td></tr>
+          <tr><td><span class="code-inline">attribution-paths</span></td><td>Marketing attribution</td><td>Sankey/path diagram + model selector + credit table</td></tr>
+          <tr><td><span class="code-inline">budget-pacing</span></td><td>Chi tiêu quảng cáo đang như thế nào</td><td>Gauge charts + projection + AI recommendations</td></tr>
+          <tr><td><span class="code-inline">web-funnel</span></td><td>Phễu chuyển đổi website, drop-off ở đâu</td><td>Funnel viz + trend chart + drop-off table + AI summary</td></tr>
+          <tr><td><span class="code-inline">pipeline-flow</span></td><td>Pipeline tăng hay giảm, deals vào/ra ở đâu</td><td>KPI row + stacked area + flow waterfall + stage table + AI summary</td></tr>
+          <tr><td><span class="code-inline">pipeline-current</span></td><td>Pipeline hiện tại trông như thế nào</td><td>KPI row + horizontal stage bar + deal table + forecast categories</td></tr>
+          <tr><td><span class="code-inline">pipeline-compare</span></td><td>Pipeline tháng này vs tháng trước</td><td>Side-by-side KPIs + stage comparison bar + AI analysis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-block" style="border-left:3px solid var(--purple);margin-top:12px">
+      <div class="note-block-title">📐 Strategy 3 — AI-Composed Canvas (Hoàn toàn dynamic)</div>
+      <p>Dùng khi không có template phù hợp. AI chọn components từ registry và tự sắp xếp layout bằng JSON spec. Frontend render spec — không generate code. Visual nhất quán vì dùng cùng design system.</p>
+      <table class="note-table" style="margin-top:8px">
+        <thead><tr><th>Component</th><th>Renders gì</th></tr></thead>
+        <tbody>
+          <tr><td><span class="code-inline">kpi-card</span></td><td>Metric + trend + sparkline</td></tr>
+          <tr><td><span class="code-inline">bar-chart</span></td><td>Cột/ngang, dual-axis support</td></tr>
+          <tr><td><span class="code-inline">line-chart</span></td><td>Trend theo thời gian</td></tr>
+          <tr><td><span class="code-inline">pie-chart / donut</span></td><td>Tỉ lệ phần trăm</td></tr>
+          <tr><td><span class="code-inline">funnel-chart</span></td><td>Phễu chuyển đổi</td></tr>
+          <tr><td><span class="code-inline">data-table</span></td><td>Bảng sort/filter/pagination</td></tr>
+          <tr><td><span class="code-inline">ai-summary</span></td><td>Đoạn phân tích narrative markdown</td></tr>
+          <tr><td><span class="code-inline">alert-card</span></td><td>Cảnh báo theo severity</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Proactive Insights -->
+  <div class="group-header" onclick="toggleGroup('g-ins-proactive')">
+    <div class="group-icon" style="background:rgba(168,85,247,0.15)">🔔</div>
+    <div class="group-title">Proactive Insights — AI chủ động thông báo</div>
+    <span class="group-toggle open" id="toggle-g-ins-proactive">▼</span>
+  </div>
+  <div id="g-ins-proactive" style="margin-bottom:24px">
+    <div class="flow-container">
+      <div class="flow-title">LUỒNG PROACTIVE INSIGHT</div>
+      <div class="flow-row">
+        <div class="flow-node">🔍 Axle phát hiện<br><span style="font-size:11px;color:var(--text3)">Meta Ads CPC +45%</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">🔴 Chat bubble dot<br><span style="font-size:11px;color:var(--text3)">Notification hiện</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">👤 User click</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node highlight">📊 Canvas phân tích<br><span style="font-size:11px">Axle tự mở</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--text3);margin-top:12px">Nếu user bỏ qua → notification giữ nguyên đến khi dismiss. AI không spam — chỉ notify khi có điều bất thường thực sự.</p>
+    </div>
+  </div>
+
+  <!-- Status Table -->
+  <div class="group-header" onclick="toggleGroup('g-ins-status')">
+    <div class="group-icon" style="background:rgba(100,116,139,0.2)">📋</div>
+    <div class="group-title">Trạng thái từng tính năng</div>
+    <span class="group-toggle open" id="toggle-g-ins-status">▼</span>
+  </div>
+  <div id="g-ins-status" style="margin-bottom:8px">
+    <div class="note-block">
+      <table class="note-table">
+        <thead><tr><th>Tính năng</th><th>Mô tả</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td>Tab navigation + Lightbulb icon</td><td>Sidebar + tab có thể mở</td><td class="note-tag-live">✅ Live</td></tr>
+          <tr><td>Tab mở được</td><td>Click → tab xuất hiện</td><td class="note-tag-live">✅ Live</td></tr>
+          <tr><td>Nội dung Insights</td><td>Bất kỳ thứ gì hiển thị</td><td class="note-tag-roadmap">❌ Only "Coming Soon"</td></tr>
+          <tr><td>Reports sub-menu</td><td>Danh sách + tạo mới</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Dashboards sub-menu</td><td>Template + custom</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>People &amp; Companies</td><td>Person/Company lookup</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Person Profile canvas</td><td>Full identity + timeline</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Company Profile canvas</td><td>Full company view</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Session Replay</td><td>Video replay rrweb</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Call Player</td><td>Audio + transcript + AI intel</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Template canvases</td><td>pipeline-flow, web-funnel, v.v.</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>AI-Composed canvases</td><td>Dynamic layout từ component registry</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+          <tr><td>Proactive insights notification</td><td>Chat bubble dot khi có bất thường</td><td class="note-tag-roadmap">❌ Chưa build</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:var(--text3);margin-top:12px"><strong>Kết luận:</strong> Insights là tab <strong>tham vọng nhất trong toàn bộ app</strong> theo Plan 80 — nhưng hiện tại là vùng chưa được implement. Toàn bộ thiết kế rất chi tiết (layout, data model, interaction, AI integration) nhưng chưa có dòng code nào được viết.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOTES ===== -->
+<div id="section-notes" class="feature-group color-notes">
+  <div class="section-hero">
+    <div class="section-breadcrumb">Axle Growth Platform › Notes</div>
+    <div class="section-title">
+      <div class="section-icon">📝</div>
+      Notes — Phân tích tính năng
+    </div>
+    <div class="section-desc">
+      Các phân tích kỹ thuật chi tiết về codebase, trả lời các câu hỏi về tính năng cụ thể.
+    </div>
+  </div>
+
+  <!-- NOTE 1: Browser Storage / Cookie -->
+  <div class="note-block" style="border-left: 3px solid var(--cyan);">
+    <div class="note-block-title">🍪 Tính năng Browser Storage (Cookie / localStorage)</div>
+
+    <p>
+      Platform có <strong>2 vai trò khác nhau</strong> liên quan đến browser storage (cookie, localStorage, sessionStorage).
+      Cần phân biệt rõ: <em>đọc từ</em> storage và <em>ghi vào</em> storage là hai thứ hoàn toàn khác nhau.
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">📥 Vai trò 1 — Đọc FROM cookie làm Input (Custom Variable Lookup Tables)</div>
+
+    <p>
+      Cơ chế này nằm trong tính năng <strong>Custom Variable Lookup Tables</strong>.
+      Khi SDK chạy trên browser của người dùng cuối, mỗi lần có event (pageview, click…),
+      platform có thể đọc giá trị của một cookie / localStorage key và dùng nó làm <strong>điều kiện đầu vào</strong>
+      để tra trong bảng lookup → trả ra giá trị của một Custom Property.
+    </p>
+
+    <p><strong>Ví dụ thực tế:</strong></p>
+    <ul>
+      <li>Nếu <span class="code-inline">cookie._fbp</span> = <span class="code-inline">"fb.1.xxx.yyy"</span> → Custom Property "Acquisition Channel" = "Facebook Paid"</li>
+      <li>Nếu <span class="code-inline">cookie._ga</span> = <span class="code-inline">"GA1.2.aaa.bbb"</span> → Custom Property "Acquisition Channel" = "Google Organic"</li>
+      <li>Nếu <span class="code-inline">localStorage.ll_user_id</span> = <span class="code-inline">"u123"</span> → Custom Property "User Tier" = "Enterprise"</li>
+    </ul>
+
+    <p style="margin-top:10px;">
+      <strong>Tại sao đọc cookie?</strong> Các cookie như <span class="code-inline">_ga</span>, <span class="code-inline">_fbp</span>, <span class="code-inline">_fbc</span>
+      do Google Analytics / Meta Pixel đặt — chúng chứa thông tin về nguồn traffic và user ID của các ad platform.
+      ListenLayer đọc chúng để phân loại kênh traffic và làm giàu dữ liệu mà không cần tích hợp SDK riêng của từng platform.
+    </p>
+
+    <p>
+      <strong>Storage types được hỗ trợ làm input:</strong>
+      <span class="code-inline">cookie</span> ·
+      <span class="code-inline">localStorage</span> ·
+      <span class="code-inline">sessionStorage</span>
+    </p>
+
+    <p>
+      <strong>File liên quan:</strong>
+      <span class="code-inline">src/components/lookupTables/LookupColumnsWizard.tsx</span> —
+      UI wizard chọn "Browser Storage" làm condition column. Schema:
+      <span class="code-inline">packages/schemas/src/settings/cloudflare/lookup-table-file.ts</span>
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">📤 Vai trò 2 — Ghi TO browser storage (Browser Storage Lookup Tables) <span class="feature-status status-soon" style="margin-left:8px;">Roadmap</span></div>
+
+    <p>
+      Schema đã định nghĩa một loại rule thứ hai tên là <span class="code-inline">browserStorageWriteRules</span>
+      (hiển thị trong UI là "Browser Storage Lookup Tables"). Đây là tính năng <strong>ghi ngược lại</strong>
+      vào cookie hoặc localStorage dựa trên kết quả của lookup table.
+    </p>
+
+    <p>
+      <strong>Hiện tại:</strong> Type này đã có trong schema (enum <span class="code-inline">LookupRuleType</span>)
+      và có label trong component <span class="code-inline">LookupTableList.tsx</span>,
+      nhưng <strong>chưa có UI</strong> để tạo hoặc cấu hình. Đây là tính năng nằm trên roadmap.
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:12px;">📊 Bảng so sánh 2 vai trò</div>
+
+    <table class="note-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Đọc FROM cookie (Input)</th>
+          <th>Ghi TO cookie (Output)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tên tính năng</td>
+          <td>Custom Variable Lookup Tables</td>
+          <td>Browser Storage Lookup Tables</td>
+        </tr>
+        <tr>
+          <td>Schema key</td>
+          <td><span class="code-inline">customVariableRules</span></td>
+          <td><span class="code-inline">browserStorageWriteRules</span></td>
+        </tr>
+        <tr>
+          <td>Schema đã có</td>
+          <td class="note-tag-yes">✓ Có</td>
+          <td class="note-tag-yes">✓ Có</td>
+        </tr>
+        <tr>
+          <td>UI đã build</td>
+          <td class="note-tag-yes">✓ Có (LookupColumnsWizard)</td>
+          <td class="note-tag-no">✗ Chưa có (chỉ có label)</td>
+        </tr>
+        <tr>
+          <td>Storage types</td>
+          <td>cookie · localStorage · sessionStorage</td>
+          <td>Chưa xác định (chưa build)</td>
+        </tr>
+        <tr>
+          <td>Mục đích</td>
+          <td>Dùng cookie làm điều kiện phân loại traffic / user</td>
+          <td>Ghi ngược data từ platform ra browser storage</td>
+        </tr>
+        <tr>
+          <td>Trạng thái</td>
+          <td class="note-tag-live">● Live</td>
+          <td class="note-tag-roadmap">◐ Roadmap</td>
+        </tr>
+        <tr>
+          <td>File schema</td>
+          <td colspan="2"><span class="code-inline">packages/schemas/src/settings/cloudflare/lookup-table-file.ts</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NOTE 2: Form Population & Form Selector -->
+  <div class="note-block" style="border-left: 3px solid var(--amber);">
+    <div class="note-block-title">📋 Form Population &amp; Form Selector</div>
+
+    <p>
+      <strong>Câu hỏi:</strong> Frontend có feature cho phép setup <em>Form Population</em> (tự động điền dữ liệu vào form field)
+      và <em>Form Selector</em> (chọn CSS selector để nhắm vào field cụ thể) không?
+    </p>
+
+    <p>
+      <strong>Kết luận: Không có.</strong> Sau khi đọc toàn bộ codebase, cả hai tính năng này chưa được build trong dashboard.
+      Platform hiện tập trung vào <strong>thu thập &amp; phân loại</strong> dữ liệu form, không phải ghi ngược vào form field của customer website.
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">❌ Form Population — Chưa có</div>
+
+    <p>
+      Không tìm thấy UI nào cho phép cấu hình platform để <strong>inject/ghi data vào form field</strong> trên website của customer
+      (ví dụ: nhồi UTM params, session ID, user ID vào hidden field trước khi form submit để CRM nhận được).
+    </p>
+
+    <p>Thứ gần nhất nhưng <strong>khác mục đích</strong>:</p>
+    <ul>
+      <li><strong>Form Classification overrides</strong> (<span class="code-inline">FormClassificationEditor.tsx</span>) — override tên/category/purpose của form trong hệ thống phân loại nội bộ. Đây là metadata của platform, không phải inject data vào form customer.</li>
+      <li><strong>Browser Storage Write Rules</strong> (<span class="code-inline">browserStorageWriteRules</span>) — schema đã định nghĩa nhưng chưa build UI. Xem Note 1 ở trên.</li>
+    </ul>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">❌ Form Selector — Chưa có (theo nghĩa user-configurable)</div>
+
+    <p>
+      Không có UI để user nhập CSS selector nhắm đến form field cụ thể.
+      Các thứ liên quan đến "selector" tìm được đều là internal hoặc dùng cho mục đích khác:
+    </p>
+
+    <table class="note-table">
+      <thead>
+        <tr>
+          <th>Thứ tìm được</th>
+          <th>Nằm ở đâu</th>
+          <th>Mục đích thực</th>
+          <th>User-configurable?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="code-inline">FORM_ELEMENT_SELECTOR = "input, select, textarea"</span></td>
+          <td>Tracker SDK source (<span class="code-inline">core/person/detection.ts</span>)</td>
+          <td>Selector nội bộ SDK để detect form element khi tracking</td>
+          <td class="note-tag-no">✗ Không</td>
+        </tr>
+        <tr>
+          <td>CSS selector trong Click Rules</td>
+          <td><span class="code-inline">click-rules-file.ts</span> + UI trong Data Rules</td>
+          <td>User cấu hình selector để track <strong>click</strong> trên bất kỳ element nào — không liên quan form field</td>
+          <td class="note-tag-yes">✓ Có, nhưng cho click tracking</td>
+        </tr>
+        <tr>
+          <td>Web Platforms toggle</td>
+          <td><span class="code-inline">WebPlatformsView.tsx</span></td>
+          <td>Bật/tắt detect <strong>platform</strong> (HubSpot, Gravity Forms, Marketo…) — không phải chọn field cụ thể</td>
+          <td class="note-tag-no">✗ Toggle platform, không phải selector</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">hidden_field</span> detection method</td>
+          <td>Tracker SDK (<span class="code-inline">integrations/forms/detectors.ts</span>)</td>
+          <td>SDK tự phát hiện platform qua hidden field — không phải user cấu hình</td>
+          <td class="note-tag-no">✗ Không</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">📌 Những gì platform có liên quan đến Form</div>
+    <ul>
+      <li><strong>Form Platform Detection</strong> (<span class="code-inline">WebPlatformsView</span>) — Bật/tắt detect Shopify, HubSpot, Gravity Forms, Calendly, Drift… → <span class="feature-status status-live" style="font-size:10px;">Live</span></li>
+      <li><strong>Form Classification</strong> — AI tự phân loại form (name, category, purpose); user có thể override → <span class="feature-status status-live" style="font-size:10px;">Live</span></li>
+      <li><strong>Form Events tracking</strong> — Thu thập events: form_load, form_submit, form_step… với field count, platform, structural hash → <span class="feature-status status-live" style="font-size:10px;">Live</span></li>
+      <li><strong>Form Population / Field Injection</strong> — Nhồi data vào form field trên website → <span class="feature-status status-soon" style="font-size:10px;">Chưa có</span></li>
+      <li><strong>Form Field Selector</strong> — Chọn selector để nhắm field cụ thể → <span class="feature-status status-soon" style="font-size:10px;">Chưa có</span></li>
+    </ul>
+  </div>
+
+  <!-- NOTE 3: Multi-user AI Chat -->
+  <div class="note-block" style="border-left: 3px solid var(--purple);">
+    <div class="note-block-title">👥 Nhiều user cùng account — AI hội thoại riêng có ảnh hưởng nhau không?</div>
+
+    <p>
+      Khi nhiều email (User A, User B…) cùng có access vào một account và mỗi người chat riêng với Axle,
+      có hai luồng song song: thứ bị <strong>cô lập hoàn toàn</strong> và thứ được <strong>share tự động</strong>.
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">🔒 Hoàn toàn riêng tư — không ảnh hưởng nhau</div>
+    <ul>
+      <li><strong>Evergreen chat history</strong> — Session được scoped bằng <span class="code-inline">&#123; kind: 'evergreen', userId &#125;</span>. User A không bao giờ thấy lịch sử chat của User B.</li>
+      <li><strong>Personal Memory</strong> — Sở thích, preferences của từng user (VD: "User A thích câu trả lời ngắn gọn") chỉ load khi đúng user đó gửi tin nhắn.</li>
+      <li><strong>Canvas tabs</strong> — Dashboard/chart AI tạo chỉ mở trong browser của người yêu cầu. User B không kế thừa canvas của User A.</li>
+    </ul>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">🌐 Share tự động — mọi user đều thấy</div>
+    <ul>
+      <li><strong>Workspace Memory</strong> — Facts về business (KPI, terminology, conventions) được share toàn account. Ai dạy Axle điều gì ở cấp workspace, mọi người đều benefit. Thiết kế: chỉ admin mới được ghi — nhưng chưa enforce đầy đủ.</li>
+      <li><strong>Account catalog</strong> — Objects, properties, metrics là dữ liệu chung. Mỗi user thấy theo permission của mình nhưng cùng nguồn.</li>
+    </ul>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">🤝 Opt-in: Project Sessions (chưa live)</div>
+    <p>
+      Chỉ có <strong>Project conversations</strong> mới cho phép nhiều user chat chung trong cùng một thread.
+      Mỗi người vẫn mang Personal Memory riêng vào từng tin nhắn của mình — nhưng transcript là chung.
+      Cơ chế approval: User có quyền thấp yêu cầu hành động cần quyền cao → User có quyền cao trong project thấy nút Approve và có thể duyệt.
+      Audit log ghi rõ: <span class="code-inline">initiated_by: User A | approved_by: User B</span>.
+    </p>
+    <p><strong>Trạng thái:</strong> Project sessions đang là stub/demo — chưa lưu thật vào backend.</p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:12px;">📊 Bảng tổng hợp</div>
+    <table class="note-table">
+      <thead>
+        <tr><th>Thứ gì</th><th>User A</th><th>User B</th><th>Chung?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Evergreen chat history</td><td>Riêng</td><td>Riêng</td><td class="note-tag-no">❌ Không</td></tr>
+        <tr><td>Personal Memory</td><td>Riêng</td><td>Riêng</td><td class="note-tag-no">❌ Không</td></tr>
+        <tr><td>Workspace Memory</td><td>Đọc được</td><td>Đọc được</td><td class="note-tag-yes">✅ Có (tự động)</td></tr>
+        <tr><td>Canvas tabs</td><td>Riêng</td><td>Riêng</td><td class="note-tag-no">❌ Không</td></tr>
+        <tr><td>Project chat</td><td>Nếu là member</td><td>Nếu là member</td><td class="note-tag-yes">✅ Opt-in</td></tr>
+        <tr><td>Account catalog (data)</td><td>Theo quyền</td><td>Theo quyền</td><td class="note-tag-yes">✅ Cùng nguồn</td></tr>
+        <tr><td>Audit trail</td><td>Có log</td><td>Có log</td><td class="note-tag-yes">✅ Admin thấy</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NOTE 4: AI Chat Access Restrictions -->
+  <div class="note-block" style="border-left: 3px solid var(--accent);">
+    <div class="note-block-title">🔑 AI Chat có giới hạn với user role nào không?</div>
+
+    <p>
+      <strong>Hiện tại: Không có giới hạn nào.</strong> Mọi user đã đăng nhập vào account đều thấy và dùng được Axle Chat —
+      không phân biệt Owner, Admin, Editor, hay Viewer. Code không có bất kỳ role check hay permission check nào khi render chat.
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">🔍 Bằng chứng từ code</div>
+    <ul>
+      <li><span class="code-inline">AxleChat.tsx</span> — Không có <span class="code-inline">canDo()</span>, không có role check. Chat render unconditionally.</li>
+      <li><span class="code-inline">Shell.tsx</span> — Evergreen session mount không qua capability gate nào.</li>
+      <li><span class="code-inline">wsClient.ts</span> — Không có auth check ngoài Firebase token.</li>
+      <li><span class="code-inline">useCurrentUser.ts</span> — Vẫn là <strong>dev stub</strong>: <span class="code-inline">&#123; id: 'dev-user', name: 'Dev User' &#125;</span>. Real auth chưa wire vào chat surface.</li>
+      <li>Không có <span class="code-inline">'axle.*'</span> hay <span class="code-inline">'chat.*'</span> capability được định nghĩa trong permissions schema.</li>
+    </ul>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">⚠️ Phân biệt quan trọng: Dùng chat được ≠ Làm mọi hành động được</div>
+    <p>
+      Framework đã <em>thiết kế sẵn</em> per-tool permission — user có thể chat tự do, nhưng khi Axle muốn thực hiện hành động cụ thể
+      (publish settings, tạo trigger…), hệ thống sẽ kiểm tra quyền. Ví dụ:
+    </p>
+    <ul>
+      <li>User Viewer hỏi: "Tạo trigger cho tôi" → Axle chuẩn bị gọi <span class="code-inline">create_trigger</span> → kiểm tra <span class="code-inline">requiredPermission: "triggers.edit"</span> → Viewer không có → block hoặc escalate lên user có quyền.</li>
+    </ul>
+    <p><strong>Tuy nhiên:</strong> Cơ chế per-tool permission này cũng <strong>chưa được implement</strong> — đây là thiết kế trong Plan 83/88, chưa có code thực thi.</p>
+
+    <hr class="note-section-divider">
+
+    <table class="note-table">
+      <thead>
+        <tr><th>Tính năng</th><th>Trạng thái</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mở chat, gõ câu hỏi, nhận câu trả lời</td><td class="note-tag-yes">✅ Mọi user đều được</td></tr>
+        <tr><td>Axle navigate app, tạo chart/dashboard</td><td class="note-tag-yes">✅ Mọi user đều được</td></tr>
+        <tr><td>Axle thực hiện hành động nhạy cảm (publish, sửa settings)</td><td class="note-tag-roadmap">🔲 Thiết kế có, chưa implement</td></tr>
+        <tr><td>Giới hạn chat theo billing tier</td><td class="note-tag-no">❌ Không có</td></tr>
+        <tr><td>Viewer bị chặn không cho dùng chat</td><td class="note-tag-no">❌ Không có</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:12px;">
+      <strong>Rủi ro cần lưu ý trước khi release:</strong> Viewer có thể dùng Axle như Owner ở Phase 1.
+      Cần bổ sung authorization policies trước khi ship write tools cho production.
+    </p>
+  </div>
+
+  <!-- NOTE 5: Cross-user context contamination -->
+  <div class="note-block" style="border-left: 3px solid var(--red);">
+    <div class="note-block-title">☠️ User B cung cấp context sai — có ảnh hưởng trải nghiệm User A không?</div>
+
+    <p>
+      <strong>Phụ thuộc vào loại context và hành động Axle thực hiện.</strong>
+      Có 3 trường hợp an toàn và 2 trường hợp nguy hiểm cần biết.
+    </p>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">✅ Không ảnh hưởng — 3 trường hợp an toàn</div>
+    <ul>
+      <li><strong>Chat history & Personal Memory</strong> — Nằm trong session riêng của B, User A không bao giờ thấy.</li>
+      <li><strong>Canvas tabs</strong> — Dashboard B tạo với data sai chỉ mở trong browser của B.</li>
+      <li><strong>Personal preferences</strong> — Axle ghi nhớ sở thích của B không lan sang A.</li>
+    </ul>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">🔴 CÓ ảnh hưởng — 2 trường hợp nguy hiểm</div>
+
+    <p><strong>Nguy hiểm 1: Workspace Memory bị nhiễm</strong></p>
+    <ul>
+      <li>User B chat: <em>"KPI chính của chúng tôi là total pageviews"</em> → Axle ghi vào Workspace Memory → User A chat hôm sau → Axle tự động dùng "total pageviews" khi phân tích, tạo report → <strong>User A nhận kết quả sai mà không biết tại sao.</strong></li>
+      <li>Workspace Memory load vào <em>mọi hội thoại của mọi user</em> — nhiễm ở đây là nhiễm toàn account.</li>
+    </ul>
+
+    <p style="margin-top:8px;"><strong>Nguy hiểm 2: Account Settings bị thay đổi</strong> (khi write tools được implement)</p>
+    <ul>
+      <li>User B cung cấp context sai về trigger condition → Axle dùng tool <span class="code-inline">update_settings</span> → sửa trigger cho <strong>toàn bộ account</strong> → conversion tracking sai, data gửi Google Ads sai → <strong>ảnh hưởng toàn team và toàn bộ downstream systems.</strong></li>
+      <li>Hiện tại write tools đang là stub — chưa implement. Nhưng khi implement, đây là vector rủi ro cần kiểm soát chặt.</li>
+    </ul>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:12px;">📊 Ma trận rủi ro</div>
+    <table class="note-table">
+      <thead>
+        <tr><th>User B làm gì</th><th>Ảnh hưởng User A?</th><th>Mức độ</th><th>Revert được?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Chat sai trong evergreen</td><td class="note-tag-no">❌ Không</td><td>—</td><td>—</td></tr>
+        <tr><td>Tạo canvas sai</td><td class="note-tag-no">❌ Không</td><td>—</td><td>—</td></tr>
+        <tr><td>Dạy Axle personal preference sai</td><td class="note-tag-no">❌ Không</td><td>—</td><td>—</td></tr>
+        <tr><td>Ghi Workspace Memory sai</td><td class="note-tag-yes">✅ Có</td><td>🟡 Trung bình</td><td>Có (admin xóa entry)</td></tr>
+        <tr><td>Axle sửa account settings theo lệnh B</td><td class="note-tag-yes">✅ Có</td><td>🔴 Cao</td><td>Có (version history)</td></tr>
+        <tr><td>Axle publish settings theo lệnh B</td><td class="note-tag-yes">✅ Có</td><td>🔴 Rất cao</td><td>Có, nhưng cần manual action</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="note-section-divider">
+
+    <div class="note-block-title" style="font-size:13px; margin-bottom:8px;">🛡️ Biện pháp bảo vệ — Có và Còn thiếu</div>
+    <ul>
+      <li><span class="note-tag-live">Đã có:</span> Version history cho settings — mỗi lần publish lưu lại, có thể revert.</li>
+      <li><span class="note-tag-live">Đã có:</span> Workspace Memory chỉ admin mới được edit (theo thiết kế).</li>
+      <li><span class="note-tag-live">Đã có:</span> Approval gate cho sensitive actions (thiết kế trong Plan 83/88).</li>
+      <li><span class="note-tag-roadmap">Còn thiếu:</span> Approval gate chưa hoạt động thực tế.</li>
+      <li><span class="note-tag-roadmap">Còn thiếu:</span> Không có notification khi Workspace Memory bị thay đổi.</li>
+      <li><span class="note-tag-roadmap">Còn thiếu:</span> Không có audit log rõ ràng "User B đã dạy Axle điều này lúc X giờ".</li>
+    </ul>
+
+    <p style="margin-top:12px;">
+      <strong>Khuyến nghị PM:</strong> Trước khi release write tools, cần:
+      (1) Giới hạn ghi Workspace Memory cho Admin+;
+      (2) Thêm confirmation step khi Axle sắp ghi workspace memory;
+      (3) Axle chỉ được <em>suggest</em> thay đổi settings — human luôn phải là người publish.
+    </p>
+  </div>
+
+</div>
+
+</main>
+</div>
+
+<script>
+  // SECTION NAVIGATION
+  function showSection(id) {
+    // Hide all
+    document.querySelectorAll('.feature-group').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+    // Show selected
+    const section = document.getElementById('section-' + id);
+    if (section) section.classList.add('active');
+
+    const navItem = document.getElementById('nav-' + id);
+    if (navItem) navItem.classList.add('active');
+
+    // Scroll to top
+    document.querySelector('main').scrollTop = 0;
+  }
+
+  // TOGGLE GROUP
+  function toggleGroup(id) {
+    const el = document.getElementById(id);
+    const toggle = document.getElementById('toggle-' + id);
+    if (!el) return;
+
+    const isHidden = el.style.display === 'none';
+    el.style.display = isHidden ? 'grid' : 'none';
+    if (toggle) toggle.classList.toggle('open', isHidden);
+  }
+
+  // SEARCH
+  function doSearch(query) {
+    const q = query.trim().toLowerCase();
+
+    if (!q) {
+      // Clear search — restore normal view
+      document.querySelectorAll('.feature-card').forEach(card => {
+        card.style.display = '';
+        card.innerHTML = card.innerHTML.replace(/<mark>/g, '').replace(/<\/mark>/g, '');
+      });
+
+      // Restore all groups
+      document.querySelectorAll('.features-grid').forEach(g => g.style.display = 'grid');
+      return;
+    }
+
+    // Show all sections for search
+    document.querySelectorAll('.feature-group').forEach(el => el.classList.add('active'));
+    document.querySelectorAll('.features-grid').forEach(g => g.style.display = 'grid');
+
+    let anyVisible = false;
+    document.querySelectorAll('.feature-card').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      if (text.includes(q)) {
+        card.style.display = '';
+        anyVisible = true;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // KEYBOARD SHORTCUT
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      document.getElementById('searchInput').focus();
+    }
+    if (e.key === 'Escape') {
+      document.getElementById('searchInput').value = '';
+      doSearch('');
+    }
+  });
+</script>
+</body>
+</html>
